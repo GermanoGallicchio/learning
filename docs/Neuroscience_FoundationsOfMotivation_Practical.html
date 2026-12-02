@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 1, 2026</p>
+      <p class="date-modified">December 2, 2026</p>
     </div>
   </div>
     
@@ -212,8 +212,12 @@ ul.task-list li input[type="checkbox"] {
 <ol type="1">
 <li>Think about the sport you take part in most. For each statement that completes the sentence “I feel most successful in sport when…”, enter a score from 1 (strongly disagree) to 5 (strongly agree).</li>
 <li>Select <strong>Calculate</strong>.</li>
-<li>Write down the two scores the page gives: <strong>Task</strong> and <strong>Ego</strong> (each between 1 and 5).</li>
+<li>Write the two scores the page gives, <strong>Task</strong> and <strong>Ego</strong> (each between 1 and 5), in the boxes below.</li>
 </ol>
+<div class="ws">
+<label class="wsl">Task score <input class="wsf" id="m-task" data-label="Task score" inputmode="decimal" autocomplete="off"></label>
+<label class="wsl">Ego score <input class="wsf" id="m-ego" data-label="Ego score" inputmode="decimal" autocomplete="off"></label>
+</div>
 <p><em>Look at your two scores.</em> Is one higher than the other? Are they close?</p>
 </section>
 <section id="task-2-a-duel" class="level2">
@@ -224,7 +228,38 @@ ul.task-list li input[type="checkbox"] {
 <li>Each partner completes the test once (five trials). The page shows the <strong>average</strong> at the end.</li>
 <li>The partner with the <strong>lower</strong> average wins the round.</li>
 </ol>
-<p>The winner of the duel is the partner who wins two rounds. Write down whether you <strong>won</strong> or <strong>lost</strong> the duel.</p>
+<p>The winner of the duel is the partner who wins two rounds. Write the averages and the result in the boxes below.</p>
+<div class="ws">
+
+<table class="wst caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Round</th>
+<th data-quarto-table-cell-role="th">My average (ms)</th>
+<th data-quarto-table-cell-role="th">Partner's average (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><input class="wsf" id="m-r1me" data-label="Round 1, my average (ms)" inputmode="numeric" autocomplete="off"></td>
+<td><input class="wsf" id="m-r1pa" data-label="Round 1, partner's average (ms)" inputmode="numeric" autocomplete="off"></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><input class="wsf" id="m-r2me" data-label="Round 2, my average (ms)" inputmode="numeric" autocomplete="off"></td>
+<td><input class="wsf" id="m-r2pa" data-label="Round 2, partner's average (ms)" inputmode="numeric" autocomplete="off"></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><input class="wsf" id="m-r3me" data-label="Round 3, my average (ms)" inputmode="numeric" autocomplete="off"></td>
+<td><input class="wsf" id="m-r3pa" data-label="Round 3, partner's average (ms)" inputmode="numeric" autocomplete="off"></td>
+</tr>
+</tbody>
+</table>
+
+<label class="wsl">Result of the duel (won or lost) <input class="wsf" id="m-result" data-label="Result of the duel" autocomplete="off"></label>
+</div>
 </section>
 <section id="task-3-explaining-the-result" class="level2">
 <h2 class="anchored" data-anchor-id="task-3-explaining-the-result">TASK 3 · Explaining the result</h2>
@@ -235,17 +270,29 @@ ul.task-list li input[type="checkbox"] {
 <li>the <strong>difficulty</strong> of the task?</li>
 <li><strong>luck</strong>?</li>
 </ul>
-<p>Enter these four ratings directly in the form (TASK 4).</p>
+<p>Write the four ratings in the boxes below, then copy all the values into the form (TASK 4). The values are stored only in this browser, on this device.</p>
+<div class="ws">
+<label class="wsl">Ability (1-5) <input class="wsf" id="m-ability" data-label="Ability (1-5)" inputmode="decimal" autocomplete="off"></label>
+<label class="wsl">Effort (1-5) <input class="wsf" id="m-effort" data-label="Effort (1-5)" inputmode="decimal" autocomplete="off"></label>
+<label class="wsl">Difficulty (1-5) <input class="wsf" id="m-difficulty" data-label="Difficulty (1-5)" inputmode="decimal" autocomplete="off"></label>
+<label class="wsl">Luck (1-5) <input class="wsf" id="m-luck" data-label="Luck (1-5)" inputmode="decimal" autocomplete="off"></label>
+<div class="bar">
+<button id="ws-copy" type="button">Copy everything</button>
+<button id="ws-download" type="button">Download as text</button>
+<button id="ws-clear" type="button">Clear</button>
+<span class="status" id="ws-status">values are saved in this browser as they are typed</span>
+</div>
+</div>
 </section>
 <section id="task-4-submission-of-results" class="level2">
 <h2 class="anchored" data-anchor-id="task-4-submission-of-results">TASK 4 · Submission of results</h2>
-<p>Open the form at <a href="FORM_LINK">LINK 3</a> and enter your Task and Ego scores, the result of the duel, and your four ratings.</p>
+<p>Open the form at <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=VUxHxiOpKk2b1OzjcUjbssLYd3LnxD1DsoAER3TNORlUM1NFVkNZNTlWTk9SQVlCVjBHM1VWSEI1WC4u">LINK 3</a> and copy in, from the boxes above, your Task and Ego scores, the result of the duel, and your four ratings.</p>
 <div id="" class="qrcode"></div>
 <script type="text/javascript">
 (function() {
   var script = document.currentScript;
   var qrcode = script.previousElementSibling;
-  qrcode.qrcode = new QRCode(qrcode, {"colorDark":"#0011bb","colorLight":"#ffffff","height":128,"text":"FORM_LINK","width":128});
+  qrcode.qrcode = new QRCode(qrcode, {"colorDark":"#0011bb","colorLight":"#ffffff","height":128,"text":"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=VUxHxiOpKk2b1OzjcUjbssLYd3LnxD1DsoAER3TNORlUM1NFVkNZNTlWTk9SQVlCVjBHM1VWSEI1WC4u","width":128});
   script.remove();
 })();
 </script>
@@ -273,6 +320,65 @@ The following values may be used. Questionnaire: Task 4.3, Ego 3.0. Duel: lost. 
 <li>Students who won and students who lost explained the same kind of contest differently.</li>
 <li>The ratings were given straight after the result was known, by the person who had won or lost.</li>
 </ul>
+<style>
+  .ws { margin: 0.8em 0 1.2em 0; }
+  .ws .wsl { display: inline-flex; align-items: center; gap: 0.5em; margin: 0.3em 1.2em 0.3em 0; }
+  .ws input.wsf { width: 7em; padding: 0.35em 0.5em; font: inherit; border: 1px solid #c8ccd4; border-radius: 6px; background: #fbfcfe; color: #3b4252; }
+  .ws input.wsf:focus { outline: 2px solid #0011bb33; border-color: #0011bb; }
+  .ws table.wst { border-collapse: collapse; margin: 0.4em 0; }
+  .ws table.wst th, .ws table.wst td { padding: 0.3em 0.6em; text-align: left; }
+  .ws .bar { margin: 1.2em 0 0.5em 0; display: flex; gap: 0.6em; align-items: center; flex-wrap: wrap; }
+  .ws button { padding: 0.5em 1em; border: 1px solid #0011bb; border-radius: 6px; background: #fff; color: #0011bb; font: inherit; cursor: pointer; }
+  .ws button:hover { background: #0011bb; color: #fff; }
+  .ws .status { font-size: 0.85em; color: #5c6370; }
+</style>
+<script>
+(function () {
+  var KEY = "jxh1104-practical-motivation";
+  var FILE_PREFIX = "Practical_Motivation_";
+  function fields() { return Array.prototype.slice.call(document.querySelectorAll("input.wsf")); }
+  function setStatus(msg) { var s = document.getElementById("ws-status"); if (s) s.textContent = msg; }
+  function load() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+      fields().forEach(function (f) { if (saved[f.id]) f.value = saved[f.id]; });
+    } catch (e) {}
+  }
+  function save() {
+    try {
+      var out = {};
+      fields().forEach(function (f) { out[f.id] = f.value; });
+      localStorage.setItem(KEY, JSON.stringify(out));
+      setStatus("saved in this browser");
+    } catch (e) { setStatus("could not save in this browser - copy or download the values before leaving"); }
+  }
+  function today() {
+    var d = new Date(); function p(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function asText() {
+    var out = ["Practical: motivation", "Saved: " + today(), ""];
+    fields().forEach(function (f) { out.push(f.getAttribute("data-label") + ": " + (f.value.trim() || "(blank)")); });
+    return out.join("\n");
+  }
+  window.addEventListener("DOMContentLoaded", function () {
+    load();
+    fields().forEach(function (f) { f.addEventListener("input", save); });
+    var c = document.getElementById("ws-copy"), d = document.getElementById("ws-download"), x = document.getElementById("ws-clear");
+    if (c) c.addEventListener("click", function () {
+      navigator.clipboard.writeText(asText()).then(function () { setStatus("copied to clipboard"); }, function () { setStatus("could not copy - use Download instead"); });
+    });
+    if (d) d.addEventListener("click", function () {
+      var blob = new Blob([asText()], { type: "text/plain" }); var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = FILE_PREFIX + today() + ".txt"; a.click(); URL.revokeObjectURL(a.href); setStatus("downloaded");
+    });
+    if (x) x.addEventListener("click", function () {
+      if (!confirm("Clear all values on this page?")) return;
+      fields().forEach(function (f) { f.value = ""; }); save(); setStatus("cleared");
+    });
+  });
+})();
+</script>
 
 
 </section>
