@@ -424,13 +424,13 @@ f f j f f j j f j j f f j f f j j j f f j j f f f f f f f f f j j j j j f j f f 
 </section>
 <section id="data-submission" class="level2">
 <h2 class="anchored" data-anchor-id="data-submission">4. Data submission</h2>
-<p>Open the form at <a href="FORM_LINK">LINK 2</a> and copy in the twenty values from the tables.</p>
+<p>Open the form at <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=VUxHxiOpKk2b1OzjcUjbssLYd3LnxD1DsoAER3TNORlUM1REV0Y4SFQ1VUVNRU45NVVPTUsxQkdITi4u" target="_blank">LINK 2</a> and copy in the twenty values from the tables.</p>
 <div id="" class="qrcode"></div>
 <script type="text/javascript">
 (function() {
   var script = document.currentScript;
   var qrcode = script.previousElementSibling;
-  qrcode.qrcode = new QRCode(qrcode, {"colorDark":"#0011bb","colorLight":"#ffffff","height":128,"text":"FORM_LINK","width":128});
+  qrcode.qrcode = new QRCode(qrcode, {"colorDark":"#0011bb","colorLight":"#ffffff","height":128,"text":"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=VUxHxiOpKk2b1OzjcUjbssLYd3LnxD1DsoAER3TNORlUM1REV0Y4SFQ1VUVNRU45NVVPTUsxQkdITi4u","width":128});
   script.remove();
 })();
 </script>
@@ -438,23 +438,181 @@ f f j f f j j f j j f f j f f j j j f f j j f f f f f f f f f j j j j j f j f f 
 </section>
 <section id="data-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="data-analysis">5. Data analysis</h2>
-<p>The class data are in the workbook at <a href="WORKBOOK_LINK">LINK 3</a>, which is view-only. Save a copy, then work on the copy. One row is one person.</p>
-<p><strong>Speed and accuracy instructions (Blocks 1 to 4).</strong></p>
-<ul>
-<li>For each person, average Blocks 1 and 4 (speed instruction) and Blocks 2 and 3 (accuracy instruction), once for typing speed (raw) and once for accuracy.</li>
-<li>For each person, compute the difference between the two instructions, once for typing speed and once for accuracy (speed instruction minus accuracy instruction).</li>
-<li>For each difference, compute the class mean (<code>AVERAGE</code>), the standard deviation (<code>STDEV.S</code>), and the number of people (<code>COUNT</code>).</li>
-<li>Compare the mean difference with its noise: mean / (standard deviation / <code>SQRT</code>(number of people)). Then compute the paired test (<code>T.TEST</code>, with tails = 2 and type = 1).</li>
-<li>Make a column chart of the class means under each instruction, for typing speed and for accuracy.</li>
-<li>Make a scatter plot of accuracy against typing speed, with Blocks 1 to 4 of all the people.</li>
-</ul>
-<p><strong>Number of response alternatives (Blocks 5 to 10).</strong></p>
-<ul>
-<li>Convert each typing speed (raw) into time per key press, in milliseconds: 12000 / raw. (Monkeytype counts five key presses as one word, spaces included, so one word per minute is one key press every 12 seconds.)</li>
-<li>For each person, average the two blocks with the same number of keys (2 keys: Blocks 5 and 10; 4 keys: Blocks 6 and 9; 8 keys: Blocks 7 and 8), for time per key press and for accuracy.</li>
-<li>Compute the class mean time per key press and the class mean accuracy for 2, 4, and 8 keys (<code>AVERAGE</code>), and make a column chart of each.</li>
-<li>Compute two differences in time per key press: 4 keys minus 2 keys, and 8 keys minus 4 keys. Compare them.</li>
-</ul>
+<p>The class data are in the datasheet at <a href="https://bangoroffice365-my.sharepoint.com/:x:/g/personal/grg20plq_bangor_ac_uk/cQoH0vlMMnFQRrdXM8v-WjxREgUDTU2l8gCAgmTKkVZjSLfnBA" target="_blank">LINK 3</a>, which is view-only. Save a copy of it and work on the copy.</p>
+<p>In the sheet “Paste here”, one row is one person. The columns follow the order of the blocks, two columns per block: typing speed (raw, wpm), then accuracy (%).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Block</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">8</th>
+<th style="text-align: center;">9</th>
+<th style="text-align: center;">10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Condition</td>
+<td style="text-align: center;">speed</td>
+<td style="text-align: center;">accuracy</td>
+<td style="text-align: center;">accuracy</td>
+<td style="text-align: center;">speed</td>
+<td style="text-align: center;">2 keys</td>
+<td style="text-align: center;">4 keys</td>
+<td style="text-align: center;">8 keys</td>
+<td style="text-align: center;">8 keys</td>
+<td style="text-align: center;">4 keys</td>
+<td style="text-align: center;">2 keys</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Raw (wpm)</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">E</td>
+<td style="text-align: center;">G</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">K</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: center;">O</td>
+<td style="text-align: center;">Q</td>
+<td style="text-align: center;">S</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Accuracy (%)</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: center;">J</td>
+<td style="text-align: center;">L</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">P</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">T</td>
+</tr>
+</tbody>
+</table>
+<p>Each person completed every condition twice, so the first step is to average the two blocks of each condition (<code>AVERAGE</code>).</p>
+<p><strong>Exercise 1. Speed and accuracy instructions (Blocks 1 to 4).</strong></p>
+<ol type="1">
+<li><p>In row 1 of columns V to Y, type the four headers below. In row 2, type the four formulas.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Column</th>
+<th style="text-align: left;">Header</th>
+<th style="text-align: left;">Formula in row 2</th>
+<th style="text-align: left;">Blocks averaged</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">V</td>
+<td style="text-align: left;">Speed instruction: raw</td>
+<td style="text-align: left;"><code>=AVERAGE(A2,G2)</code></td>
+<td style="text-align: left;">1 and 4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">W</td>
+<td style="text-align: left;">Speed instruction: accuracy</td>
+<td style="text-align: left;"><code>=AVERAGE(B2,H2)</code></td>
+<td style="text-align: left;">1 and 4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">X</td>
+<td style="text-align: left;">Accuracy instruction: raw</td>
+<td style="text-align: left;"><code>=AVERAGE(C2,E2)</code></td>
+<td style="text-align: left;">2 and 3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Y</td>
+<td style="text-align: left;">Accuracy instruction: accuracy</td>
+<td style="text-align: left;"><code>=AVERAGE(D2,F2)</code></td>
+<td style="text-align: left;">2 and 3</td>
+</tr>
+</tbody>
+</table></li>
+<li><p>Select V2 to Y2 and copy the four formulas down to the last row with data, and no further. Each row now holds one person’s averages.</p></li>
+<li><p>First scatter plot: select columns V and W, from row 1 to the last row with data, and insert a scatter chart (Insert &gt; Scatter). Typing speed is on the horizontal axis and accuracy on the vertical axis; each point is one person. Give the chart the title “Speed instruction”.</p></li>
+<li><p>Second scatter plot: do the same with columns X and Y, and give the chart the title “Accuracy instruction”.</p></li>
+<li><p>Excel chooses the axis limits of each chart from its own data, so two charts can look alike even when their points lie in different places. In both charts, set the same minimum and maximum on each axis (Format Axis &gt; Bounds), wide enough to include every point of both charts: for example, 0 to 150 wpm for typing speed and 50 to 100% for accuracy.</p></li>
+<li><p>Place the two charts side by side. Under which instruction do the points lie further to the right (faster typing)? Under which do they lie higher (more accurate typing)?</p></li>
+</ol>
+<p><strong>Exercise 2. Number of response alternatives (Blocks 5 to 10).</strong></p>
+<ol type="1">
+<li><p>In row 1 of columns AA to AF, type the six headers below. In row 2, type the six formulas.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Column</th>
+<th style="text-align: left;">Header</th>
+<th style="text-align: left;">Formula in row 2</th>
+<th style="text-align: left;">Blocks averaged</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">AA</td>
+<td style="text-align: left;">2 keys: raw</td>
+<td style="text-align: left;"><code>=AVERAGE(I2,S2)</code></td>
+<td style="text-align: left;">5 and 10</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">AB</td>
+<td style="text-align: left;">2 keys: accuracy</td>
+<td style="text-align: left;"><code>=AVERAGE(J2,T2)</code></td>
+<td style="text-align: left;">5 and 10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">AC</td>
+<td style="text-align: left;">4 keys: raw</td>
+<td style="text-align: left;"><code>=AVERAGE(K2,Q2)</code></td>
+<td style="text-align: left;">6 and 9</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">AD</td>
+<td style="text-align: left;">4 keys: accuracy</td>
+<td style="text-align: left;"><code>=AVERAGE(L2,R2)</code></td>
+<td style="text-align: left;">6 and 9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">AE</td>
+<td style="text-align: left;">8 keys: raw</td>
+<td style="text-align: left;"><code>=AVERAGE(M2,O2)</code></td>
+<td style="text-align: left;">7 and 8</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">AF</td>
+<td style="text-align: left;">8 keys: accuracy</td>
+<td style="text-align: left;"><code>=AVERAGE(N2,P2)</code></td>
+<td style="text-align: left;">7 and 8</td>
+</tr>
+</tbody>
+</table></li>
+<li><p>Select AA2 to AF2 and copy the six formulas down to the last row with data, and no further.</p></li>
+<li><p>Make three scatter plots, as in Exercise 1: columns AA and AB (“2 keys”), AC and AD (“4 keys”), and AE and AF (“8 keys”).</p></li>
+<li><p>In all three charts, set the same minimum and maximum on each axis, wide enough to include every point: for example, 0 to 100 wpm for typing speed and 50 to 100% for accuracy.</p></li>
+<li><p>Place the three charts side by side, in the order 2, 4, and 8 keys. How do the points move along each axis as the number of keys increases?</p></li>
+</ol>
 <details>
 <summary>
 If the tasks could not be completed
@@ -466,8 +624,8 @@ raw (wpm) and acc (%), Blocks 1 to 10: Block 1, speed instruction: 85, 95. Block
 <h2 class="anchored" data-anchor-id="interpretations">Interpretations</h2>
 <ul>
 <li>Under the speed instruction, typing was faster but less accurate than under the accuracy instruction.</li>
-<li>People differed widely in typing speed, but almost everyone gave up some accuracy when asked for speed, and some speed when asked for accuracy.</li>
-<li>Typing was slower with more keys to choose from, and each doubling of the number of keys added a similar amount of time per key press.</li>
+<li>People differed widely in typing speed: under each instruction, the points spread over a wider range of speeds than the shift between the two instructions.</li>
+<li>Typing was slower with more keys to choose from.</li>
 <li>Accuracy was recorded in every block, so slower typing with more keys can be checked against accuracy: slower typing with unchanged accuracy points to the number of keys rather than to more careful typing.</li>
 <li>Mistakes were not corrected, so every key press was a final choice and every error appears in the accuracy.</li>
 <li>Everyone completed every condition twice, in a mirrored order (speed, accuracy, accuracy, speed; then, after a practice block, 2, 4, 8, 8, 4, 2 keys), so practice and tiredness affected each condition equally on average.</li>
