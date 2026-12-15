@@ -21,6 +21,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -70,1559 +105,6 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/editor/editor.main.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  
-<style type="text/css">
-.monaco-editor pre {
-  background-color: unset !important;
-}
-
-.qwebr-editor-toolbar {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  box-sizing: border-box;
-}
-
-.qwebr-editor-toolbar-left-buttons, .qwebr-editor-toolbar-right-buttons {
-  display: flex;
-}
-
-.qwebr-non-interactive-loading-container.qwebr-cell-needs-evaluation, .qwebr-non-interactive-loading-container.qwebr-cell-evaluated {
-  justify-content: center;
-  display: flex;
-  background-color: rgba(250, 250, 250, 0.65);
-  border: 1px solid rgba(233, 236, 239, 0.65);
-  border-radius: 0.5rem;
-  margin-top: 15px;
-  margin-bottom: 15px;
-}
-
-.qwebr-r-project-logo {
-  color: #2767B0; /* R Project's blue color */
-}
-
-.qwebr-icon-status-spinner {
-  color: #7894c4;
-}
-
-.qwebr-icon-run-code {
-  color: #0d9c29
-}
-
-body.quarto-light .qwebr-output-code-stdout {
-  color: #111;
-}
-
-body.quarto-dark .qwebr-output-code-stdout {
-  color: #EEE;
-}
-
-.qwebr-output-code-stderr {
-  color: #db4133;
-}
-
-body.quarto-light .qwebr-editor {
-  border: 1px solid #EEEEEE;
-}
-
-body.quarto-light .qwebr-editor-toolbar {
-  background-color: #EEEEEE;
-  padding: 0.2rem 0.5rem;
-}
-
-body.quarto-dark .qwebr-editor {
-  border: 1px solid #111;
-}
-
-body.quarto-dark .qwebr-editor-toolbar {
-  background-color: #111;
-  padding: 0.2rem 0.5rem;
-}
-
-.qwebr-button {
-  display: inline-block;
-  font-weight: 400;
-  line-height: 1;
-  text-decoration: none;
-  text-align: center;
-  padding: 0.375rem 0.75rem;
-  font-size: .9rem;
-  border-radius: 0.25rem;
-  transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;
-}
-
-body.quarto-light .qwebr-button {
-  background-color: #EEEEEE;
-  color: #000;
-  border-color: #dee2e6;
-  border: 1px solid rgba(0,0,0,0);
-}
-
-body.quarto-dark .qwebr-button {
-  background-color: #111;
-  color: #EEE;
-  border-color: #dee2e6;
-  border: 1px solid rgba(0,0,0,0);
-}
-
-body.quarto-light .qwebr-button:hover {
-  color: #000;
-  background-color: #d9dce0;
-  border-color: #c8ccd0;
-}
-
-body.quarto-dark .qwebr-button:hover {
-  color: #d9dce0;
-  background-color: #323232;
-  border-color: #d9dce0;
-}
-
-.qwebr-button:disabled,.qwebr-button.disabled,fieldset:disabled .qwebr-button {
-  pointer-events: none;
-  opacity: .65
-}
-
-.qwebr-button-reset {
-  color: #696969; /*#4682b4;*/
-}
-
-.qwebr-button-copy {
-  color: #696969;
-}
-
-/* Style the code highlight lines */
-body.quarto-light .qwebr-editor-highlight-line {
-  background-color: lightblue;
-}
-
-body.quarto-dark .qwebr-editor-highlight-line {
-  background-color: darkblue;
-}
-
-/* Style the modal pop-up */
-
-/* The Modal (background) */
-.qwebr-modal {
-  display: none; /* Hidden by default */
-  position: fixed; /* Stay in place */
-  z-index: 1; /* Sit on top */
-  left: 0;
-  top: 0;
-  width: 100%; /* Full width */
-  height: 100%; /* Full height */
-  overflow: auto; /* Enable scroll if needed */
-  background-color: rgb(0,0,0); /* Fallback color */
-  background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
-  padding-top: 60px;
-}
-
-/* Modal Content */
-.qwebr-modal-content {
-  background-color: #fefefe;
-  margin: 5% auto; /* 15% from the top and centered */
-  padding: 20px;
-  border: 1px solid #888;
-  width: 80%; /* Could be more or less, depending on screen size */
-}
-
-.qwebr-modal-content-code {
-  max-height: 50vh;
-  min-height: 5vh;
-  overflow: scroll;
-  border: 1px solid #888;
-}
-
-/* The Close Button */
-.qwebr-modal-close {
-  color: #aaa;
-  float: right;
-  font-size: 28px;
-  font-weight: bold;
-}
-
-.qwebr-modal-close:hover,
-.qwebr-modal-close:focus {
-  color: black;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.qwebr-download-btn {
-  margin-top: 10px;
-  text-decoration: none !important;
-}
-
-/* Styling to download image that is created */
-
-.qwebr-canvas-image {
-  position: relative;
-  display: inline-block;
-  margin: 10px;
-}
-
-.qwebr-canvas-image-download-btn {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 5px 10px;
-  background-color: #007BFF;
-  color: white;
-  border: none;
-  cursor: pointer;
-  display: none;
-}
-
-figure:hover .qwebr-canvas-image-download-btn {
-  display: block;
-}
-
-/* Custom styling for RevealJS Presentations*/
-
-/* Reset the style of the interactive area */
-.reveal div.qwebr-interactive-area {
-  display: block;
-  box-shadow: none;
-  max-width: 100%;
-  max-height: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-/* Provide space to entries */
-.reveal div.qwebr-output-code-area pre div {
-  margin: 1px 2px 1px 10px;
-}
-
-/* Collapse the inside code tags to avoid extra space between line outputs */
-.reveal pre div code.qwebr-output-code-stdout, .reveal pre div code.qwebr-output-code-stderr {
-  padding: 0;
-  display: contents;
-}
-
-body.reveal.quarto-light pre div code.qwebr-output-code-stdout {
-  color: #111;
-}
-
-body.reveal.quarto-dark pre div code.qwebr-output-code-stdout {
-  color: #EEEEEE;
-}
-
-.reveal pre div code.qwebr-output-code-stderr {
-  color: #db4133;
-}
-
-
-/* Create a border around console and output (does not effect graphs) */
-body.reveal.quarto-light div.qwebr-console-area {
-  border: 1px solid #EEEEEE;
-  box-shadow: 2px 2px 10px #EEEEEE;
-}
-
-body.reveal.quarto-dark div.qwebr-console-area {
-  border: 1px solid #111;
-  box-shadow: 2px 2px 10px #111;
-}
-
-
-/* Cap output height and allow text to scroll */
-/* TODO: Is there a better way to fit contents/max it parallel to the monaco editor size? */
-.reveal div.qwebr-output-code-area pre {
-  max-height: 400px;
-  overflow: scroll;
-}
-
-iframe.qwebr-output-code-browse {
-  width: 100%;
-
-  /*
-    TODO: How to make the height automatic according to the widget size,
-    or respect the quarto code block options?
-  */
-  min-height: 500px;
-}
-
-</style>
-<script type="module">
-// Document level settings ----
-
-// Determine if we need to install R packages
-globalThis.qwebrInstallRPackagesList = [''];
-
-// Specify possible locations to search for the repository
-globalThis.qwebrPackageRepoURLS = ['https://repo.r-wasm.org/'];
-
-// Check to see if we have an empty array, if we do set to skip the installation.
-globalThis.qwebrSetupRPackages = !(qwebrInstallRPackagesList.indexOf("") !== -1);
-globalThis.qwebrAutoloadRPackages = true;
-
-// Display a startup message?
-globalThis.qwebrShowStartupMessage = true;
-globalThis.qwebrShowHeaderMessage = false;
-
-// Describe the webR settings that should be used
-globalThis.qwebrCustomizedWebROptions = {
-  "baseURL": "https://webr.r-wasm.org/v0.6.0/",
-  "serviceWorkerUrl": "",
-  "homedir": "/home/web_user", 
-  "channelType": "ChannelType.Automatic"
-};
-
-// Store cell data
-globalThis.qwebrCellDetails = [{"code":"# Instructions: random order, then the reverse order\ninstructions <- sample(c(\"Speed\", \"Accuracy\"))\ninstructions <- c(instructions, rev(instructions))\n\n# Numbers of keys: random order, then the reverse order\nkeys <- sample(c(2, 4, 8))\nkeys <- c(keys, rev(keys))\n\ncat(paste0(\"Block \", 1:4, \": \", instructions, \" instruction (60 s)\"), sep = \"\\n\")\ncat(paste0(\"Sequence \", 1:6, \": \", keys, \" keys (30 s)\"), sep = \"\\n\")","id":1,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-1","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}},{"code":"# Six sequences of 150 letters, in the order from step 1\nif (!exists(\"keys\")) stop(\"Run the code in step 1 first.\")\nkey_sets <- list(\"2\" = c(\"f\", \"j\"),\n                 \"4\" = c(\"d\", \"f\", \"j\", \"k\"),\n                 \"8\" = c(\"a\", \"s\", \"d\", \"f\", \"j\", \"k\", \"l\", \";\"))\nfor (i in 1:6) {\n  cat(\"Sequence \", i, \" (\", keys[i], \" keys)\\n\", sep = \"\")\n  cat(paste(sample(key_sets[[as.character(keys[i])]], 150, replace = TRUE), collapse = \" \"), \"\\n\\n\", sep = \"\")\n}","id":2,"options":{"autorun":"false","classes":"","comment":"","context":"interactive","dpi":72,"editor-font-scale":"1","editor-max-height":"","editor-quick-suggestions":"false","editor-word-wrap":"true","fig-cap":"","fig-height":5,"fig-width":7,"label":"unnamed-chunk-2","message":"true","out-height":"","out-width":"700px","output":"true","read-only":"false","results":"markup","warning":"true"}}];
-
-</script>
-<script type="module">
-// Declare startupMessageQWebR globally
-globalThis.qwebrStartupMessage = document.createElement("p");
-
-// Verify if OffScreenCanvas is supported
-globalThis.qwebrOffScreenCanvasSupport = function() {
-  return typeof OffscreenCanvas !== 'undefined'
-}
-
-// Function to set the button text
-globalThis.qwebrSetInteractiveButtonState = function(buttonText, enableCodeButton = true) {
-  document.querySelectorAll(".qwebr-button-run").forEach((btn) => {
-    btn.innerHTML = buttonText;
-    btn.disabled = !enableCodeButton;
-  });
-}
-
-// Function to update the status message in non-interactive cells
-globalThis.qwebrUpdateStatusMessage = function(message) {
-  document.querySelectorAll(".qwebr-status-text.qwebr-cell-needs-evaluation").forEach((elem) => {
-    elem.innerText = message;
-  });
-}
-
-// Function to update the status message
-globalThis.qwebrUpdateStatusHeader = function(message) {
-  qwebrStartupMessage.innerHTML = `
-    <i class="fa-solid fa-spinner fa-spin qwebr-icon-status-spinner"></i>
-    <span>${message}</span>`;
-}
-
-// Function to return true if element is found, false if not
-globalThis.qwebrCheckHTMLElementExists = function(selector) {
-  const element = document.querySelector(selector);
-  return !!element;
-}
-
-// Function that detects whether reveal.js slides are present
-globalThis.qwebrIsRevealJS = function() {
-  // If the '.reveal .slides' selector exists, RevealJS is likely present
-  return qwebrCheckHTMLElementExists('.reveal .slides');
-}
-
-// Initialize the Quarto sidebar element
-function qwebrSetupQuartoSidebar() {
-  var newSideBarDiv = document.createElement('div');
-  newSideBarDiv.id = 'quarto-margin-sidebar';
-  newSideBarDiv.className = 'sidebar margin-sidebar';
-  newSideBarDiv.style.top = '0px';
-  newSideBarDiv.style.maxHeight = 'calc(0px + 100vh)';
-
-  return newSideBarDiv;
-}
-
-// Position the sidebar in the document
-function qwebrPlaceQuartoSidebar() {
-  // Get the reference to the element with id 'quarto-document-content'
-  var referenceNode = document.getElementById('quarto-document-content');
-
-  // Create the new div element
-  var newSideBarDiv = qwebrSetupQuartoSidebar();
-
-  // Insert the new div before the 'quarto-document-content' element
-  referenceNode.parentNode.insertBefore(newSideBarDiv, referenceNode);
-}
-
-function qwebrPlaceMessageContents(content, html_location = "title-block-header", revealjs_location = "title-slide") {
-
-  // Get references to header elements
-  const headerHTML = document.getElementById(html_location);
-  const headerRevealJS = document.getElementById(revealjs_location);
-
-  // Determine where to insert the quartoTitleMeta element
-  if (headerHTML || headerRevealJS) {
-    // Append to the existing "title-block-header" element or "title-slide" div
-    (headerHTML || headerRevealJS).appendChild(content);
-  } else {
-    // If neither headerHTML nor headerRevealJS is found, insert after "webr-monaco-editor-init" script
-    const monacoScript = document.getElementById("qwebr-monaco-editor-init");
-    const header = document.createElement("header");
-    header.setAttribute("id", "title-block-header");
-    header.appendChild(content);
-    monacoScript.after(header);
-  }
-}
-
-
-
-function qwebrOffScreenCanvasSupportWarningMessage() {
-  
-  // Verify canvas is supported.
-  if(qwebrOffScreenCanvasSupport()) return;
-
-  // Create the main container div
-  var calloutContainer = document.createElement('div');
-  calloutContainer.classList.add('callout', 'callout-style-default', 'callout-warning', 'callout-titled');
-
-  // Create the header div
-  var headerDiv = document.createElement('div');
-  headerDiv.classList.add('callout-header', 'd-flex', 'align-content-center');
-
-  // Create the icon container div
-  var iconContainer = document.createElement('div');
-  iconContainer.classList.add('callout-icon-container');
-
-  // Create the icon element
-  var iconElement = document.createElement('i');
-  iconElement.classList.add('callout-icon');
-
-  // Append the icon element to the icon container
-  iconContainer.appendChild(iconElement);
-
-  // Create the title container div
-  var titleContainer = document.createElement('div');
-  titleContainer.classList.add('callout-title-container', 'flex-fill');
-  titleContainer.innerText = 'Warning: Web Browser Does Not Support Graphing!';
-
-  // Append the icon container and title container to the header div
-  headerDiv.appendChild(iconContainer);
-  headerDiv.appendChild(titleContainer);
-
-  // Create the body container div
-  var bodyContainer = document.createElement('div');
-  bodyContainer.classList.add('callout-body-container', 'callout-body');
-
-  // Create the paragraph element for the body content
-  var paragraphElement = document.createElement('p');
-  paragraphElement.innerHTML = 'This web browser does not have support for displaying graphs through the <code>quarto-webr</code> extension since it lacks an <code>OffScreenCanvas</code>. Please upgrade your web browser to one that supports <code>OffScreenCanvas</code>.';
-
-  // Append the paragraph element to the body container
-  bodyContainer.appendChild(paragraphElement);
-
-  // Append the header div and body container to the main container div
-  calloutContainer.appendChild(headerDiv);
-  calloutContainer.appendChild(bodyContainer);
-
-  // Append the main container div to the document depending on format
-  qwebrPlaceMessageContents(calloutContainer, "title-block-header"); 
-
-}
-
-
-// Function that attaches the document status message and diagnostics
-function displayStartupMessage(showStartupMessage, showHeaderMessage) {
-  if (!showStartupMessage) {
-    return;
-  }
-
-  // Create the outermost div element for metadata
-  const quartoTitleMeta = document.createElement("div");
-  quartoTitleMeta.classList.add("quarto-title-meta");
-
-  // Create the first inner div element
-  const firstInnerDiv = document.createElement("div");
-  firstInnerDiv.setAttribute("id", "qwebr-status-message-area");
-
-  // Create the second inner div element for "WebR Status" heading and contents
-  const secondInnerDiv = document.createElement("div");
-  secondInnerDiv.setAttribute("id", "qwebr-status-message-title");
-  secondInnerDiv.classList.add("quarto-title-meta-heading");
-  secondInnerDiv.innerText = "WebR Status";
-
-  // Create another inner div for contents
-  const secondInnerDivContents = document.createElement("div");
-  secondInnerDivContents.setAttribute("id", "qwebr-status-message-body");
-  secondInnerDivContents.classList.add("quarto-title-meta-contents");
-
-  // Describe the WebR state
-  qwebrStartupMessage.innerText = "🟡 Loading...";
-  qwebrStartupMessage.setAttribute("id", "qwebr-status-message-text");
-  // Add `aria-live` to auto-announce the startup status to screen readers
-  qwebrStartupMessage.setAttribute("aria-live", "assertive");
-
-  // Append the startup message to the contents
-  secondInnerDivContents.appendChild(qwebrStartupMessage);
-
-  // Add a status indicator for COOP and COEP Headers if needed
-  if (showHeaderMessage) {
-    const crossOriginMessage = document.createElement("p");
-    crossOriginMessage.innerText = `${crossOriginIsolated ? '🟢' : '🟡'} COOP & COEP Headers`;
-    crossOriginMessage.setAttribute("id", "qwebr-coop-coep-header");
-    secondInnerDivContents.appendChild(crossOriginMessage);
-  }
-
-  // Combine the inner divs and contents
-  firstInnerDiv.appendChild(secondInnerDiv);
-  firstInnerDiv.appendChild(secondInnerDivContents);
-  quartoTitleMeta.appendChild(firstInnerDiv);
-
-  // Place message on webpage
-  qwebrPlaceMessageContents(quartoTitleMeta); 
-}
-
-function qwebrAddCommandHistoryModal() {
-  // Create the modal div
-  var modalDiv = document.createElement('div');
-  modalDiv.id = 'qwebr-history-modal';
-  modalDiv.className = 'qwebr-modal';
-
-  // Create the modal content div
-  var modalContentDiv = document.createElement('div');
-  modalContentDiv.className = 'qwebr-modal-content';
-
-  // Create the span for closing the modal
-  var closeSpan = document.createElement('span');
-  closeSpan.id = 'qwebr-command-history-close-btn';
-  closeSpan.className = 'qwebr-modal-close';
-  closeSpan.innerHTML = '&times;';
-
-  // Create the h1 element for the modal
-  var modalH1 = document.createElement('h1');
-  modalH1.textContent = 'R History Command Contents';
-
-  // Create an anchor element for downloading the Rhistory file 
-  var downloadLink = document.createElement('a');
-  downloadLink.href = '#';
-  downloadLink.id = 'qwebr-download-history-btn';
-  downloadLink.className = 'qwebr-download-btn';
-
-  // Create an 'i' element for the icon
-  var icon = document.createElement('i');
-  icon.className = 'bi bi-file-code';
-
-  // Append the icon to the anchor element
-  downloadLink.appendChild(icon);
-
-  // Add the text 'Download R History' to the anchor element
-  downloadLink.appendChild(document.createTextNode(' Download R History File'));
-
-  // Create the pre for command history contents
-  var commandContentsPre = document.createElement('pre');
-  commandContentsPre.id = 'qwebr-command-history-contents';
-  commandContentsPre.className = 'qwebr-modal-content-code';
-
-  // Append the close span, h1, and history contents pre to the modal content div
-  modalContentDiv.appendChild(closeSpan);
-  modalContentDiv.appendChild(modalH1);
-  modalContentDiv.appendChild(downloadLink);
-  modalContentDiv.appendChild(commandContentsPre);
-
-  // Append the modal content div to the modal div
-  modalDiv.appendChild(modalContentDiv);
-
-  // Append the modal div to the body
-  document.body.appendChild(modalDiv);
-}
-
-function qwebrRegisterRevealJSCommandHistoryModal() {
-  // Select the <ul> element inside the <div> with data-panel="Custom0"
-  let ulElement = document.querySelector('div[data-panel="Custom0"] > ul.slide-menu-items');
-
-  // Find the last <li> element with class slide-tool-item
-  let lastItem = ulElement.querySelector('li.slide-tool-item:last-child');
-
-  // Calculate the next data-item value
-  let nextItemValue = 0;
-  if (lastItem) {
-      nextItemValue = parseInt(lastItem.dataset.item) + 1;
-  }
-
-  // Create a new <li> element
-  let newListItem = document.createElement('li');
-  newListItem.className = 'slide-tool-item';
-  newListItem.dataset.item = nextItemValue.toString(); // Set the next available data-item value
-
-  // Create the <a> element inside the <li>
-  let newLink = document.createElement('a');
-  newLink.href = '#';
-  newLink.id = 'qwebrRHistoryButton'; // Set the ID for the new link
-  
-  // Create the <kbd> element inside the <a>
-  let newKbd = document.createElement('kbd');
-  newKbd.textContent = ' '; // Set to empty as we are not registering a keyboard shortcut
-
-  // Create text node for the link text
-  let newText = document.createTextNode(' View R History');
-
-  // Append <kbd> and text node to <a>
-  newLink.appendChild(newKbd);
-  newLink.appendChild(newText);
-
-  // Append <a> to <li>
-  newListItem.appendChild(newLink);
-
-  // Append <li> to <ul>
-  ulElement.appendChild(newListItem);
-}
-
-// Handle setting up the R history modal
-function qwebrCodeLinks() {
-
-  if (qwebrIsRevealJS()) {
-    qwebrRegisterRevealJSCommandHistoryModal();
-    return;
-  }
-
-  // Create the container div
-  var containerDiv = document.createElement('div');
-  containerDiv.className = 'quarto-code-links';
-
-  // Create the h2 element
-  var h2 = document.createElement('h2');
-  h2.textContent = 'webR Code Links';
-
-  // Create the ul element
-  var ul = document.createElement('ul');
-
-  // Create the li element
-  var li = document.createElement('li');
-
-  // Create the a_history_btn element
-  var a_history_btn = document.createElement('a');
-  a_history_btn.href = 'javascript:void(0)';
-  a_history_btn.setAttribute('id', 'qwebrRHistoryButton');
-
-  // Create the i_history_btn element
-  var i_history_btn = document.createElement('i');
-  i_history_btn.className = 'bi bi-file-code';
-
-  // Create the text node for the link text
-  var text_history_btn = document.createTextNode('View R History');
-
-  // Append the icon element and link text to the a element
-  a_history_btn.appendChild(i_history_btn);
-  a_history_btn.appendChild(text_history_btn);
-
-  // Append the a element to the li element
-  li.appendChild(a_history_btn);
-
-  // Append the li element to the ul element
-  ul.appendChild(li);
-
-  // Append the h2 and ul elements to the container div
-  containerDiv.appendChild(h2);
-  containerDiv.appendChild(ul);
-
-  // Append the container div to the element with the ID 'quarto-margin-sidebar'
-  var sidebar = document.getElementById('quarto-margin-sidebar');
-    
-  // If the sidebar element is not found, create it
-  if(!sidebar) {
-    qwebrPlaceQuartoSidebar();
-  }
-  
-  // Re-select the sidebar element (if it was just created)
-  sidebar = document.getElementById('quarto-margin-sidebar');   
-
-
-  // If the sidebar element exists, append the container div to it
-  if(sidebar) {
-    // Append the container div to the sidebar
-    sidebar.appendChild(containerDiv);
-    // Force the sidebar to be clickable by removing the 'zindex-bottom' class
-    // added in pre-release: https://github.com/quarto-dev/quarto-cli/commit/f0c53a1ffcaa1de4eccbf07803b096898248adcc
-    sidebar.className = 'sidebar margin-sidebar';
-  } else {
-    // Get a debugger ...
-    console.warn('Element with ID "quarto-margin-sidebar" not found.');
-  }
-}
-
-// Call the function to append the code links for qwebR into the right sidebar
-qwebrCodeLinks();
-
-// Add the command history modal
-qwebrAddCommandHistoryModal();
-
-displayStartupMessage(qwebrShowStartupMessage, qwebrShowHeaderMessage);
-qwebrOffScreenCanvasSupportWarningMessage();
-</script>
-<script type="module">
-// Define a global storage and retrieval solution ----
-
-// Store commands executed in R
-globalThis.qwebrRCommandHistory = [];
-
-// Function to retrieve the command history
-globalThis.qwebrFormatRHistory = function() {
-   return qwebrRCommandHistory.join("\n\n");
-}
-
-// Retrieve HTML Elements ----
-
-// Get the command modal
-const command_history_modal = document.getElementById("qwebr-history-modal");
-
-// Get the button that opens the command modal
-const command_history_btn = document.getElementById("qwebrRHistoryButton");
-
-// Get the <span> element that closes the command modal
-const command_history_close_span = document.getElementById("qwebr-command-history-close-btn");
-
-// Get the download button for r history information
-const command_history_download_btn = document.getElementById("qwebr-download-history-btn");
-
-// Plug in command history into modal/download button ----
-
-// Function to populate the modal with command history
-function populateCommandHistoryModal() {
-    document.getElementById("qwebr-command-history-contents").innerHTML = qwebrFormatRHistory() || "No commands have been executed yet.";
-}
-
-// Function to format the current date and time to
-// a string with the format YYYY-MM-DD-HH-MM-SS
-function formatDateTime() {
-    const now = new Date();
-
-    const year = now.getFullYear();
-    const day = String(now.getDate()).padStart(2, '0');
-    const month = String(now.getMonth() + 1).padStart(2, '0'); // Months are zero-based
-    const hours = String(now.getHours()).padStart(2, '0');
-    const minutes = String(now.getMinutes()).padStart(2, '0');
-    const seconds = String(now.getSeconds()).padStart(2, '0');
-
-    return `${year}-${month}-${day}-${hours}-${minutes}-${seconds}`;
-}
-
-
-// Function to convert document title with datetime to a safe filename
-function safeFileName() {
-    // Get the current page title
-    let pageTitle = document.title;
-
-    // Combine the current page title with the current date and time
-    let pageNameWithDateTime = `Rhistory-${pageTitle}-${formatDateTime()}`;
-
-    // Replace unsafe characters with safe alternatives
-    let safeFilename = pageNameWithDateTime.replace(/[\\/:\*\?! "<>\|]/g, '-');
-
-    return safeFilename;
-}
-
-
-// Function to download list contents as text file
-function downloadRHistory() {
-    // Get the current page title + datetime and use it as the filename
-    const filename = `${safeFileName()}.R`;
-
-    // Get the text contents of the R History list
-    const text = qwebrFormatRHistory();
-
-    // Create a new Blob object with the text contents
-    const blob = new Blob([text], { type: 'text/plain' });
-  
-    // Create a new anchor element for the download
-    const a = document.createElement('a');
-    a.style.display = 'none';
-    a.href = URL.createObjectURL(blob);
-    a.download = filename;
-
-    // Append the anchor to the body, click it, and remove it
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-}
-
-// Register event handlers ----
-
-// When the user clicks the View R History button, open the command modal
-command_history_btn.onclick = function() {
-    populateCommandHistoryModal();
-    command_history_modal.style.display = "block";
-}
-
-// When the user clicks on <span> (x), close the command modal
-command_history_close_span.onclick = function() {
-    command_history_modal.style.display = "none";
-}
-
-// When the user clicks anywhere outside of the command modal, close it
-window.onclick = function(event) {
-    if (event.target == command_history_modal) {
-        command_history_modal.style.display = "none";
-    }
-}
-
-// Add an onclick event listener to the download button so that
-// the user can download the R history as a text file
-command_history_download_btn.onclick = function() {
-    downloadRHistory();
-};
-</script>
-<script type="module">
-// Supported Evaluation Types for Context
-globalThis.EvalTypes = Object.freeze({
-  Interactive: 'interactive',
-  Setup: 'setup',
-  Output: 'output',
-});
-
-// Function that obtains the font size for a given element 
-globalThis.qwebrCurrentFontSizeOnElement = function(element, cssProperty = 'font-size') {
-
-  const currentFontSize = parseFloat(
-    window
-    .getComputedStyle(element)
-    .getPropertyValue(cssProperty)
-  );
-  
-  return currentFontSize;
-}
-
-// Function to determine font scaling
-globalThis.qwebrScaledFontSize = function(div, qwebrOptions) {
-  // Determine if we should compute font-size using RevealJS's `--r-main-font-size` 
-  // or if we can directly use the document's `font-size`.
-  const cssProperty = document.body.classList.contains('reveal') ? 
-    "--r-main-font-size" : "font-size";
-  
-  // Get the current font size on the div element
-  const elementFontSize = qwebrCurrentFontSizeOnElement(div, cssProperty);
-
-  // Determine the scaled font size value
-  const scaledFontSize = ((qwebrOptions['editor-font-scale'] ?? 1) * elementFontSize) ?? 17.5;
-
-  return scaledFontSize;
-}
-
-
-// Function that dispatches the creation request
-globalThis.qwebrCreateHTMLElement = function (
-  cellData
-) {
-
-  // Extract key components
-  const evalType = cellData.options.context;
-  const qwebrCounter = cellData.id;
-
-  // We make an assumption that insertion points are defined by the Lua filter as:
-  // qwebr-insertion-location-{qwebrCounter} 
-  const elementLocator = document.getElementById(`qwebr-insertion-location-${qwebrCounter}`);
-
-  // Figure out the routine to use to insert the element.
-  let qwebrElement;
-  switch ( evalType ) {
-    case EvalTypes.Interactive:
-      qwebrElement = qwebrCreateInteractiveElement(qwebrCounter, cellData.options);
-      break;
-    case EvalTypes.Output: 
-      qwebrElement = qwebrCreateNonInteractiveOutputElement(qwebrCounter, cellData.options);
-      break;
-    case EvalTypes.Setup: 
-      qwebrElement = qwebrCreateNonInteractiveSetupElement(qwebrCounter, cellData.options);
-      break;
-    default: 
-      qwebrElement = document.createElement('div');
-      qwebrElement.textContent = 'Error creating `quarto-webr` element';
-  }
-
-  // Insert the dynamically generated object at the document location.
-  elementLocator.appendChild(qwebrElement);
-};
-
-// Function that setups the interactive element creation
-globalThis.qwebrCreateInteractiveElement = function (qwebrCounter, qwebrOptions) {
-
-  // Create main div element
-  var mainDiv = document.createElement('div');
-  mainDiv.id = 'qwebr-interactive-area-' + qwebrCounter;
-  mainDiv.className = `qwebr-interactive-area`;
-  if (qwebrOptions.classes) {
-    mainDiv.className += " " + qwebrOptions.classes
-  }
-
-  // Add a unique cell identifier that users can customize
-  if (qwebrOptions.label) {
-    mainDiv.setAttribute('data-id', qwebrOptions.label);
-  }
-
-  // Create toolbar div
-  var toolbarDiv = document.createElement('div');
-  toolbarDiv.className = 'qwebr-editor-toolbar';
-  toolbarDiv.id = 'qwebr-editor-toolbar-' + qwebrCounter;
-
-  // Create a div to hold the left buttons
-  var leftButtonsDiv = document.createElement('div');
-  leftButtonsDiv.className = 'qwebr-editor-toolbar-left-buttons';
-
-  // Create a div to hold the right buttons
-  var rightButtonsDiv = document.createElement('div');
-  rightButtonsDiv.className = 'qwebr-editor-toolbar-right-buttons';
-
-  // Create Run Code button
-  var runCodeButton = document.createElement('button');
-  runCodeButton.className = 'btn btn-default qwebr-button qwebr-button-run';
-  runCodeButton.disabled = true;
-  runCodeButton.type = 'button';
-  runCodeButton.id = 'qwebr-button-run-' + qwebrCounter;
-  runCodeButton.textContent = '🟡 Loading webR...';
-  runCodeButton.title = `Run code (Shift + Enter)`;
-
-  // Append buttons to the leftButtonsDiv
-  leftButtonsDiv.appendChild(runCodeButton);
-
-  // Create Reset button
-  var resetButton = document.createElement('button');
-  resetButton.className = 'btn btn-light btn-xs qwebr-button qwebr-button-reset';
-  resetButton.type = 'button';
-  resetButton.id = 'qwebr-button-reset-' + qwebrCounter;
-  resetButton.title = 'Start over';
-  resetButton.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i>';
-
-  // Create Copy button
-  var copyButton = document.createElement('button');
-  copyButton.className = 'btn btn-light btn-xs qwebr-button qwebr-button-copy';
-  copyButton.type = 'button';
-  copyButton.id = 'qwebr-button-copy-' + qwebrCounter;
-  copyButton.title = 'Copy code';
-  copyButton.innerHTML = '<i class="fa-regular fa-copy"></i>';
-
-  // Append buttons to the rightButtonsDiv
-  rightButtonsDiv.appendChild(resetButton);
-  rightButtonsDiv.appendChild(copyButton);
-
-  // Create console area div
-  var consoleAreaDiv = document.createElement('div');
-  consoleAreaDiv.id = 'qwebr-console-area-' + qwebrCounter;
-  consoleAreaDiv.className = 'qwebr-console-area';
-
-  // Create editor div
-  var editorDiv = document.createElement('div');
-  editorDiv.id = 'qwebr-editor-' + qwebrCounter;
-  editorDiv.className = 'qwebr-editor';
-
-  // Create output code area div
-  var outputCodeAreaDiv = document.createElement('div');
-  outputCodeAreaDiv.id = 'qwebr-output-code-area-' + qwebrCounter;
-  outputCodeAreaDiv.className = 'qwebr-output-code-area';
-  outputCodeAreaDiv.setAttribute('aria-live', 'assertive');
-
-  // Create pre element inside output code area
-  var preElement = document.createElement('pre');
-  preElement.style.visibility = 'hidden';
-  outputCodeAreaDiv.appendChild(preElement);
-
-  // Create output graph area div
-  var outputGraphAreaDiv = document.createElement('div');
-  outputGraphAreaDiv.id = 'qwebr-output-graph-area-' + qwebrCounter;
-  outputGraphAreaDiv.className = 'qwebr-output-graph-area';
-
-  // Append buttons to the toolbar
-  toolbarDiv.appendChild(leftButtonsDiv);
-  toolbarDiv.appendChild(rightButtonsDiv);
-
-  // Append all elements to the main div
-  mainDiv.appendChild(toolbarDiv);
-  consoleAreaDiv.appendChild(editorDiv);
-  consoleAreaDiv.appendChild(outputCodeAreaDiv);
-  mainDiv.appendChild(consoleAreaDiv);
-  mainDiv.appendChild(outputGraphAreaDiv);
-
-  return mainDiv;
-}
-
-// Function that adds output structure for non-interactive output
-globalThis.qwebrCreateNonInteractiveOutputElement = function(qwebrCounter, qwebrOptions) {
-  // Create main div element
-  var mainDiv = document.createElement('div');
-  mainDiv.id = 'qwebr-noninteractive-area-' + qwebrCounter;
-  mainDiv.className = `qwebr-noninteractive-area`;
-  if (qwebrOptions.classes) {
-    mainDiv.className += " " + qwebrOptions.classes
-  }
-  
-  // Add a unique cell identifier that users can customize
-  if (qwebrOptions.label) {
-    mainDiv.setAttribute('data-id', qwebrOptions.label);
-  }
-  
-  // Create a status container div
-  var statusContainer = createLoadingContainer(qwebrCounter);
-
-  // Create output code area div
-  var outputCodeAreaDiv = document.createElement('div');
-  outputCodeAreaDiv.id = 'qwebr-output-code-area-' + qwebrCounter;
-  outputCodeAreaDiv.className = 'qwebr-output-code-area';
-  outputCodeAreaDiv.setAttribute('aria-live', 'assertive');
-
-  // Create pre element inside output code area
-  var preElement = document.createElement('pre');
-  preElement.style.visibility = 'hidden';
-  outputCodeAreaDiv.appendChild(preElement);
-
-  // Create output graph area div
-  var outputGraphAreaDiv = document.createElement('div');
-  outputGraphAreaDiv.id = 'qwebr-output-graph-area-' + qwebrCounter;
-  outputGraphAreaDiv.className = 'qwebr-output-graph-area';
-
-  // Append all elements to the main div
-  mainDiv.appendChild(statusContainer);
-  mainDiv.appendChild(outputCodeAreaDiv);
-  mainDiv.appendChild(outputGraphAreaDiv);
-
-  return mainDiv;
-};
-
-// Function that adds a stub in the page to indicate a setup cell was used.
-globalThis.qwebrCreateNonInteractiveSetupElement = function(qwebrCounter, qwebrOptions) {
-  // Create main div element
-  var mainDiv = document.createElement('div');
-  mainDiv.id = `qwebr-noninteractive-setup-area-${qwebrCounter}`;
-  mainDiv.className = `qwebr-noninteractive-setup-area`;
-  if (qwebrOptions.classes) {
-    mainDiv.className += " " + qwebrOptions.classes
-  }
-
-
-  // Add a unique cell identifier that users can customize
-  if (qwebrOptions.label) {
-    mainDiv.setAttribute('data-id', qwebrOptions.label);
-  }
-
-  // Create a status container div
-  var statusContainer = createLoadingContainer(qwebrCounter);
-
-  // Append status onto the main div
-  mainDiv.appendChild(statusContainer);
-
-  return mainDiv;
-}
-
-
-// Function to create loading container with specified ID
-globalThis.createLoadingContainer = function(qwebrCounter) {
-
-  // Create a status container
-  const container = document.createElement('div');
-  container.id = `qwebr-non-interactive-loading-container-${qwebrCounter}`;
-  container.className = 'qwebr-non-interactive-loading-container qwebr-cell-needs-evaluation';
-
-  // Create an R project logo to indicate its a code space
-  const rProjectIcon = document.createElement('i');
-  rProjectIcon.className = 'fa-brands fa-r-project fa-3x qwebr-r-project-logo';
-
-  // Setup a loading icon from font awesome
-  const spinnerIcon = document.createElement('i');
-  spinnerIcon.className = 'fa-solid fa-spinner fa-spin fa-1x qwebr-icon-status-spinner';
-
-  // Add a section for status text
-  const statusText = document.createElement('p');
-  statusText.id = `qwebr-status-text-${qwebrCounter}`;
-  statusText.className = `qwebr-status-text qwebr-cell-needs-evaluation`;
-  statusText.innerText = 'Loading webR...';
-
-  // Incorporate an inner container
-  const innerContainer = document.createElement('div');
-
-  // Append elements to the inner container
-  innerContainer.appendChild(spinnerIcon);
-  innerContainer.appendChild(statusText);
-
-  // Append elements to the main container
-  container.appendChild(rProjectIcon);
-  container.appendChild(innerContainer);
-
-  return container;
-}
-</script>
-<script type="module">
-// Function to install a single package
-async function qwebrInstallRPackage(packageName) {
-  await mainWebR.evalRVoid(`webr::install('${packageName}');`);
-}
-
-// Function to load a single package
-async function qwebrLoadRPackage(packageName) {
-  await mainWebR.evalRVoid(`require('${packageName}', quietly = TRUE)`);
-}
-
-// Generic function to process R packages
-async function qwebrProcessRPackagesWithStatus(packages, processType, displayStatusMessageUpdate = true) {
-  // Switch between contexts
-  const messagePrefix = processType === 'install' ? 'Installing' : 'Loading';
-
-  // Modify button state
-  qwebrSetInteractiveButtonState(`🟡 ${messagePrefix} package ...`, false);
-
-  // Iterate over packages
-  for (let i = 0; i < packages.length; i++) {
-    const activePackage = packages[i];
-    const formattedMessage = `${messagePrefix} package ${i + 1} out of ${packages.length}: ${activePackage}`;
-
-    // Display the update in header
-    if (displayStatusMessageUpdate) {
-      qwebrUpdateStatusHeader(formattedMessage);
-    }
-
-    // Display the update in non-active areas
-    qwebrUpdateStatusMessage(formattedMessage);
-
-    // Run package installation
-    if (processType === 'install') {
-      await qwebrInstallRPackage(activePackage);
-    } else {
-      await qwebrLoadRPackage(activePackage);
-    }
-  }
-
-  // Clean slate
-  if (processType === 'load') {
-    await mainWebR.flush();
-  }
-}
-
-// Start a timer
-const initializeWebRTimerStart = performance.now();
-
-// Encase with a dynamic import statement
-globalThis.qwebrInstance = import(qwebrCustomizedWebROptions.baseURL + "webr.mjs").then(
-  async ({ WebR, ChannelType }) => {
-    // Populate WebR options with defaults or new values based on `webr` meta
-    globalThis.mainWebR = new WebR(qwebrCustomizedWebROptions);
-
-    // Initialization WebR
-    await mainWebR.init();
-
-    // Setup a shelter
-    globalThis.mainWebRCodeShelter = await new mainWebR.Shelter();
-
-    // Setup a pager to allow processing help documentation
-    await mainWebR.evalRVoid('webr::pager_install()');
-
-    // Setup a viewer to allow processing htmlwidgets.
-    // This might not be available in old webr version
-    await mainWebR.evalRVoid('try({ webr::viewer_install() })');
-
-    // Override the existing install.packages() to use webr::install()
-    await mainWebR.evalRVoid('webr::shim_install()');
-
-    // Specify the repositories to pull from
-    // Note: webR does not use the `repos` option, but instead uses `webr_pkg_repos`
-    // inside of `install()`. However, other R functions still pull from `repos`.
-    await mainWebR.evalRVoid(`
-      options(
-        webr_pkg_repos = c(${qwebrPackageRepoURLS.map(repoURL => `'${repoURL}'`).join(',')}),
-        repos = c(${qwebrPackageRepoURLS.map(repoURL => `'${repoURL}'`).join(',')})
-      )
-    `);
-
-    // Check to see if any packages need to be installed
-    if (qwebrSetupRPackages) {
-      // Obtain only a unique list of packages
-      const uniqueRPackageList = Array.from(new Set(qwebrInstallRPackagesList));
-
-      // Install R packages one at a time (either silently or with a status update)
-      await qwebrProcessRPackagesWithStatus(uniqueRPackageList, 'install', qwebrShowStartupMessage);
-
-      if (qwebrAutoloadRPackages) {
-        // Load R packages one at a time (either silently or with a status update)
-        await qwebrProcessRPackagesWithStatus(uniqueRPackageList, 'load', qwebrShowStartupMessage);
-      }
-    }
-  }
-);
-
-// Stop timer
-const initializeWebRTimerEnd = performance.now();
-
-</script>
-<script type="module">
-// Function to verify a given JavaScript Object is empty
-globalThis.qwebrIsObjectEmpty = function (arr) {
-    return Object.keys(arr).length === 0;
-}
-
-// Global version of the Escape HTML function that converts HTML
-// characters to their HTML entities.
-globalThis.qwebrEscapeHTMLCharacters = function(unsafe) {
-    return unsafe
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
-};
-
-// Passthrough results
-globalThis.qwebrIdentity = function(x) {
-    return x;
-};
-
-// Append a comment
-globalThis.qwebrPrefixComment = function(x, comment) {
-    return `${comment}${x}`;
-};
-
-// Function to store the code in the history
-globalThis.qwebrLogCodeToHistory = function(codeToRun, options) {
-    qwebrRCommandHistory.push(
-        `# Ran code in ${options.label} at ${new Date().toLocaleString()} ----\n${codeToRun}`
-    );
-};
-
-// Function to attach a download button onto the canvas
-// allowing the user to download the image.
-function qwebrImageCanvasDownloadButton(canvas, canvasContainer) {
-
-    // Create the download button
-    const downloadButton = document.createElement('button');
-    downloadButton.className = 'qwebr-canvas-image-download-btn';
-    downloadButton.textContent = 'Download Image';
-    canvasContainer.appendChild(downloadButton);
-
-    // Trigger a download of the image when the button is clicked
-    downloadButton.addEventListener('click', function() {
-        const image = canvas.toDataURL('image/png');
-        const link = document.createElement('a');
-        link.href = image;
-        link.download = 'qwebr-canvas-image.png';
-        link.click();
-    });
-}
-
-
-// Function to parse the pager results
-globalThis.qwebrParseTypePager = async function (msg) {
-
-    // Split out the event data
-    const { path, title, deleteFile } = msg.data;
-
-    // Process the pager data by reading the information from disk
-    const paged_data = await mainWebR.FS.readFile(path).then((data) => {
-        // Obtain the file content
-        let content = new TextDecoder().decode(data);
-
-        // Remove excessive backspace characters until none remain
-        while(content.match(/.[\b]/)){
-            content = content.replace(/.[\b]/g, '');
-        }
-
-        // Returned cleaned data
-        return content;
-    });
-
-    // Unlink file if needed
-    if (deleteFile) {
-        await mainWebR.FS.unlink(path);
-    }
-
-    // Return extracted data with spaces
-    return paged_data;
-};
-
-
-// Function to parse the browse results
-globalThis.qwebrParseTypeBrowse = async function (msg) {
-
-    // msg.type === "browse"
-    const path = msg.data.url;
-
-    // Process the browse data by reading the information from disk
-    const browse_data = await mainWebR.FS.readFile(path).then((data) => {
-        // Obtain the file content
-        let content = new TextDecoder().decode(data);
-
-        return content;
-    });
-
-    // Return extracted data as-is
-    return browse_data;
-};
-
-// Function to run the code using webR and parse the output
-globalThis.qwebrComputeEngine = async function(
-    codeToRun,
-    elements,
-    options) {
-
-    // Call into the R compute engine that persists within the document scope.
-    // To be prepared for all scenarios, the following happens:
-    // 1. We setup a canvas device to write to by making a namespace call into the {webr} package
-    // 2. We use values inside of the options array to set the figure size.
-    // 3. We capture the output stream information (STDOUT and STERR)
-    // 4. We disable the current device's image creation.
-    // 5. Piece-wise parse the results into the different output areas
-
-    // Create a pager variable for help/file contents
-    let pager = [];
-
-    // Handle how output is processed
-    let showMarkup = options.results === "markup" && options.output !== "asis";
-    let processOutput;
-
-    if (showMarkup) {
-        processOutput = qwebrEscapeHTMLCharacters;
-    } else {
-        processOutput = qwebrIdentity;
-    }
-
-    // ----
-    // Convert from Inches to Pixels by using DPI (dots per inch)
-    // for bitmap devices (dpi * inches = pixels)
-    let fig_width = options["fig-width"] * options["dpi"];
-    let fig_height = options["fig-height"] * options["dpi"];
-
-    // Initialize webR
-    await mainWebR.init();
-
-    // Configure capture output
-    let captureOutputOptions = {
-        withAutoprint: true,
-        captureStreams: true,
-        captureConditions: false,
-        // env: webR.objs.emptyEnv, // maintain a global environment for webR v0.2.0
-    };
-
-    // Determine if the browser supports OffScreen
-    if (qwebrOffScreenCanvasSupport()) {
-        // Mirror default options of webr::canvas()
-        // with changes to figure height and width.
-        captureOutputOptions.captureGraphics = {
-            width: fig_width,
-            height: fig_height,
-            bg: "white", // default: transparent
-            pointsize: 12,
-            capture: true
-        };
-    }  else {
-        // Disable generating graphics
-        captureOutputOptions.captureGraphics = false;
-    }
-
-    // Store the code to run in history
-    qwebrLogCodeToHistory(codeToRun, options);
-
-    // Setup a webR canvas by making a namespace call into the {webr} package
-    // Evaluate the R code
-    // Remove the active canvas silently
-    const result = await mainWebRCodeShelter.captureR(
-        `${codeToRun}`,
-        captureOutputOptions
-    );
-
-    // -----
-
-    // Start attempting to parse the result data
-    processResultOutput:try {
-
-        // Avoid running through output processing
-        if (options.results === "hide" || options.output === "false") {
-            break processResultOutput;
-        }
-
-        // Merge output streams of STDOUT and STDErr (messages and errors are combined.)
-        // Require both `warning` and `message` to be true to display `STDErr`.
-        const out = result.output
-        .filter(
-            evt => evt.type === "stdout" ||
-            ( evt.type === "stderr" && (options.warning === "true" && options.message === "true"))
-        )
-        .map((evt, index) => {
-            const className = `qwebr-output-code-${evt.type}`;
-            const outputResult = qwebrPrefixComment(processOutput(evt.data), options.comment);
-            return `<code id="${className}-editor-${elements.id}-result-${index + 1}" class="${className}">${outputResult}</code>`;
-        })
-        .join("\n");
-
-
-        // Clean the state
-        // We're now able to process pager events.
-        // As a result, we cannot maintain a true 1-to-1 output order
-        // without individually feeding each line
-        const msgs = await mainWebR.flush();
-
-        // Use `map` to process the filtered "pager" events asynchronously
-        const pager = [];
-        const browse = [];
-
-        await Promise.all(
-            msgs.map(
-                async (msg) => {
-
-                    const msgType = msg.type || "unknown";
-
-                    switch(msgType) {
-                        case 'pager':
-                            const pager_data = await qwebrParseTypePager(msg);
-                            pager.push(pager_data);
-                            break;
-                        case 'browse':
-                            const browse_data = await qwebrParseTypeBrowse(msg);
-                            browse.push(browse_data);
-                            break;
-                    }
-                    return;
-                }
-            )
-        );
-
-        // Nullify the output area of content
-        elements.outputCodeDiv.innerHTML = "";
-        elements.outputGraphDiv.innerHTML = "";
-
-        // Design an output object for messages
-        const pre = document.createElement("pre");
-        if (/\S/.test(out)) {
-            // Display results as HTML elements to retain output styling
-            const div = document.createElement("div");
-            div.innerHTML = out;
-
-            // Calculate a scaled font-size value
-            const scaledFontSize = qwebrScaledFontSize(
-                elements.outputCodeDiv, options);
-
-            // Override output code cell size
-            pre.style.fontSize = `${scaledFontSize}px`;
-            pre.appendChild(div);
-        } else {
-            // If nothing is present, hide the element.
-            pre.style.visibility = "hidden";
-        }
-
-        elements.outputCodeDiv.appendChild(pre);
-
-        // Determine if we have graphs to display
-        if (result.images.length > 0) {
-
-            // Create figure element
-            const figureElement = document.createElement("figure");
-            figureElement.className = "qwebr-canvas-image";
-
-            // Place each rendered graphic onto a canvas element
-            result.images.forEach((img) => {
-
-                // Construct canvas for object
-                const canvas = document.createElement("canvas");
-
-                // Add an image download button
-                qwebrImageCanvasDownloadButton(canvas, figureElement);
-
-                // Set canvas size to image
-                canvas.width = img.width;
-                canvas.height = img.height;
-
-                // Apply output truncations
-                canvas.style.width = options["out-width"] ? options["out-width"] : `${fig_width}px`;
-                if (options["out-height"]) {
-                    canvas.style.height = options["out-height"];
-                }
-
-                // Apply styling
-                canvas.style.display = "block";
-                canvas.style.margin = "auto";
-
-                // Draw image onto Canvas
-                const ctx = canvas.getContext("2d");
-                ctx.drawImage(img, 0, 0, img.width, img.height);
-
-                // Append canvas to figure output area
-                figureElement.appendChild(canvas);
-
-            });
-
-            if (options['fig-cap']) {
-                // Create figcaption element
-                const figcaptionElement = document.createElement('figcaption');
-                figcaptionElement.innerText = options['fig-cap'];
-                // Append figcaption to figure
-                figureElement.appendChild(figcaptionElement);
-            }
-
-            elements.outputGraphDiv.appendChild(figureElement);
-
-        }
-
-        // Display the pager data
-        if (pager.length > 0) {
-            // Use the `pre` element to preserve whitespace.
-            pager.forEach((paged_data, index) => {
-                const pre_pager = document.createElement("pre");
-                pre_pager.innerText = paged_data;
-                pre_pager.classList.add("qwebr-output-code-pager");
-                pre_pager.setAttribute("id", `qwebr-output-code-pager-editor-${elements.id}-result-${index + 1}`);
-                elements.outputCodeDiv.appendChild(pre_pager);
-            });
-        }
-
-        // Display the browse data
-        if (browse.length > 0) {
-            // Use the `pre` element to preserve whitespace.
-            browse.forEach((browse_data, index) => {
-                const iframe_browse = document.createElement('iframe');
-                iframe_browse.classList.add("qwebr-output-code-browse");
-                iframe_browse.setAttribute("id", `qwebr-output-code-browse-editor-${elements.id}-result-${index + 1}`);
-                iframe_browse.style.width = "100%";
-                iframe_browse.style.minHeight = "500px";
-                elements.outputCodeDiv.appendChild(iframe_browse);
-
-                iframe_browse.contentWindow.document.open();
-                iframe_browse.contentWindow.document.write(browse_data);
-                iframe_browse.contentWindow.document.close();
-            });
-        }
-    } finally {
-        // Clean up the remaining code
-        mainWebRCodeShelter.purge();
-    }
-};
-
-// Function to execute the code (accepts code as an argument)
-globalThis.qwebrExecuteCode = async function (
-    codeToRun,
-    id,
-    options = {}) {
-
-    // If options are not passed, we fall back on the bare minimum to handle the computation
-    if (qwebrIsObjectEmpty(options)) {
-        options = {
-            "context": "interactive",
-            "fig-width": 7, "fig-height": 5,
-            "out-width": "700px", "out-height": "",
-            "dpi": 72,
-            "results": "markup",
-            "warning": "true", "message": "true",
-        };
-    }
-
-    // Next, we access the compute areas values
-    const elements = {
-        runButton: document.getElementById(`qwebr-button-run-${id}`),
-        outputCodeDiv: document.getElementById(`qwebr-output-code-area-${id}`),
-        outputGraphDiv: document.getElementById(`qwebr-output-graph-area-${id}`),
-        id: id,
-    }
-
-    // Disallowing execution of other code cells
-    document.querySelectorAll(".qwebr-button-run").forEach((btn) => {
-        btn.disabled = true;
-    });
-
-    if (options.context == EvalTypes.Interactive) {
-        // Emphasize the active code cell
-        elements.runButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin qwebr-icon-status-spinner"></i> <span>Run Code</span>';
-    }
-
-    // Evaluate the code and parse the output into the document
-    await qwebrComputeEngine(codeToRun, elements, options);
-
-    // Switch to allowing execution of code
-    document.querySelectorAll(".qwebr-button-run").forEach((btn) => {
-        btn.disabled = false;
-    });
-
-    if (options.context == EvalTypes.Interactive) {
-        // Revert to the initial code cell state
-        elements.runButton.innerHTML = '<i class="fa-solid fa-play qwebr-icon-run-code"></i> <span>Run Code</span>';
-    }
-}
-
-</script>
 
 
 <link rel="stylesheet" href="custom.css">
@@ -1665,290 +147,6 @@ globalThis.qwebrExecuteCode = async function (
     
 <!-- main -->
 <main class="content" id="quarto-document-content">
-<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs/loader.js"></script>
-<script type="module" id="qwebr-monaco-editor-init">
-
-  // Configure the Monaco Editor's loader
-  require.config({
-    paths: {
-      'vs': 'https://cdn.jsdelivr.net/npm/monaco-editor@0.47.0/min/vs'
-    }
-  });
-</script>
-<script type="module">
-// Function to update Monaco Editors when body class changes
-function updateMonacoEditorsOnBodyClassChange() {
-    // Select the body element
-    const body = document.querySelector('body');
-
-    // Options for the observer (which mutations to observe)
-    const observerOptions = {
-        attributes: true,  // Observe changes to attributes
-        attributeFilter: ['class'] // Only observe changes to the 'class' attribute
-    };
-
-    // Callback function to execute when mutations are observed
-    const bodyClassChangeCallback = function(mutationsList, observer) {
-        for(let mutation of mutationsList) {
-            if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                // Class attribute has changed
-                // Update all Monaco Editors on the page
-                updateMonacoEditorTheme();
-            }
-        }
-    };
-
-    // Create an observer instance linked to the callback function
-    const observer = new MutationObserver(bodyClassChangeCallback);
-
-    // Start observing the target node for configured mutations
-    observer.observe(body, observerOptions);
-}
-
-// Function to update all instances of Monaco Editors on the page
-function updateMonacoEditorTheme() {
-    // Determine what VS Theme to use
-    const vsThemeToUse = document.body.classList.contains("quarto-dark") ? 'vs-dark' : 'vs' ;
-
-    // Iterate through all initialized Monaco Editors
-    qwebrEditorInstances.forEach( function(editorInstance) { 
-        editorInstance.updateOptions({ theme: vsThemeToUse }); 
-    });
-}
-
-// Call the function to start observing changes to body class
-updateMonacoEditorsOnBodyClassChange();
-</script>
-<script type="module">
-// Global array to store Monaco Editor instances
-globalThis.qwebrEditorInstances = [];
-
-function isValidCodeLineNumbers(stringCodeLineNumbers) {
-  // Regular expression to match valid input strings
-  const regex = /^(\d+(-\d+)?)(,\d+(-\d+)?)*$/;
-  return regex.test(stringCodeLineNumbers);
-}
-
-// Function that builds and registers a Monaco Editor instance    
-globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
-
-  const initialCode = cellData.code;
-  const qwebrCounter = cellData.id;
-  const qwebrOptions = cellData.options;
-
-  // Retrieve the previously created document elements
-  let runButton = document.getElementById(`qwebr-button-run-${qwebrCounter}`);
-  let resetButton = document.getElementById(`qwebr-button-reset-${qwebrCounter}`);
-  let copyButton = document.getElementById(`qwebr-button-copy-${qwebrCounter}`);
-  let editorDiv = document.getElementById(`qwebr-editor-${qwebrCounter}`);
-
-  // Load the Monaco Editor and create an instance
-  let editor;
-  require(['vs/editor/editor.main'], function () {
-    editor = monaco.editor.create(editorDiv, {
-      value: initialCode,
-      language: 'r',
-      theme: 'vs-light',
-      automaticLayout: true,           // Works wonderfully with RevealJS
-      scrollBeyondLastLine: false,
-      minimap: {
-        enabled: false
-      },
-      fontSize: qwebrScaledFontSize(editorDiv, qwebrOptions),         
-      renderLineHighlight: "none",      // Disable current line highlighting
-      hideCursorInOverviewRuler: true,  // Remove cursor indictor in right hand side scroll bar
-      readOnly: qwebrOptions['read-only'] ?? false,
-      quickSuggestions: qwebrOptions['editor-quick-suggestions'] ?? false,
-      wordWrap: (qwebrOptions['editor-word-wrap'] == 'true' ? "on" : "off")
-    });
-
-    // Store the official counter ID to be used in keyboard shortcuts
-    editor.__qwebrCounter = qwebrCounter;
-
-    // Store the official div container ID
-    editor.__qwebrEditorId = `qwebr-editor-${qwebrCounter}`;
-
-    // Store the initial code value and options
-    editor.__qwebrinitialCode = initialCode;
-    editor.__qwebrOptions = qwebrOptions;
-
-    // Set at the model level the preferred end of line (EOL) character to LF.
-    // This prevent `\r\n` from being given to the webR engine if the user is on Windows.
-    // See details in: https://github.com/coatless/quarto-webr/issues/94
-    // Associated error text: 
-    // Error: <text>:1:7 unexpected input
-
-    // Retrieve the underlying model
-    const model = editor.getModel();
-    // Set EOL for the model
-    model.setEOL(monaco.editor.EndOfLineSequence.LF);
-    
-    // Dynamically modify the height of the editor window if new lines are added.
-    let ignoreEvent = false;
-    const updateHeight = () => {
-      // Increment editor height by 2 to prevent vertical scroll bar from appearing
-      const contentHeight = editor.getContentHeight() + 2;
-
-      // Retrieve editor-max-height option
-      const maxEditorHeight = qwebrOptions['editor-max-height'];
-
-      // If editor-max-height is missing, allow infinite growth. Otherwise, threshold.
-      const editorHeight = !maxEditorHeight ?  contentHeight : Math.min(contentHeight, maxEditorHeight);
-
-      // We're avoiding a width change
-      //editorDiv.style.width = `${width}px`;
-      editorDiv.style.height = `${editorHeight}px`;
-      try {
-        ignoreEvent = true;
-
-        // The key to resizing is this call
-        editor.layout();
-      } finally {
-        ignoreEvent = false;
-      }
-    };
-
-    // Function to generate decorations to highlight lines
-    // in the editor based on input string.
-    function decoratorHighlightLines(codeLineNumbers) {
-      // Store the lines to be lighlight
-      let linesToHighlight = [];
-      
-      // Parse the codeLineNumbers string to get the line numbers to highlight
-      // First, split the string by commas
-      codeLineNumbers.split(',').forEach(part => {
-        // Check if we have a range of lines
-        if (part.includes('-')) {
-            // Handle range of lines (e.g., "6-8")
-            const [start, end] = part.split('-').map(Number);
-            for (let i = start; i <= end; i++) {
-                linesToHighlight.push(i);
-            }
-        } else {
-            // Handle single line (e.g., "7")
-            linesToHighlight.push(Number(part));
-        }
-      });
-  
-      // Create monaco decorations for the lines to highlight
-      const decorations = linesToHighlight.map(lineNumber => ({
-          range: new monaco.Range(lineNumber, 1, lineNumber, 1),
-          options: {
-              isWholeLine: true,
-              className: 'qwebr-editor-highlight-line'
-          }
-      }));
-  
-      // Return decorations to be applied to the editor
-      return decorations;
-    }
-
-    // Ensure that the editor-code-line-numbers option is set and valid
-    // then apply styling
-    if (qwebrOptions['editor-code-line-numbers']) {
-      // Remove all whitespace from the string
-      const codeLineNumbers = qwebrOptions['editor-code-line-numbers'].replace(/\s/g,'');
-      // Check if the string is valid for line numbers, e.g., "1,3-5,7"
-      if (isValidCodeLineNumbers(codeLineNumbers)) {
-        // Apply the decorations to the editor
-        editor.createDecorationsCollection(decoratorHighlightLines(codeLineNumbers));
-      } else {
-        // Warn the user that the input is invalid
-        console.warn(`Invalid "editor-code-line-numbers" value in code cell ${qwebrOptions['label']}: ${codeLineNumbers}`);
-      }
-    }
-
-    // Helper function to check if selected text is empty
-    function isEmptyCodeText(selectedCodeText) {
-      return (selectedCodeText === null || selectedCodeText === undefined || selectedCodeText === "");
-    }
-
-    // Registry of keyboard shortcuts that should be re-added to each editor window
-    // when focus changes.
-    const addWebRKeyboardShortCutCommands = () => {
-      // Add a keydown event listener for Shift+Enter to run all code in cell
-      editor.addCommand(monaco.KeyMod.Shift | monaco.KeyCode.Enter, () => {
-
-        // Retrieve all text inside the editor
-        qwebrExecuteCode(editor.getValue(), editor.__qwebrCounter, editor.__qwebrOptions);
-      });
-
-      // Add a keydown event listener for CMD/Ctrl+Enter to run selected code
-      editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => {
-
-        // Get the selected text from the editor
-        const selectedText = editor.getModel().getValueInRange(editor.getSelection());
-        // Check if no code is selected
-        if (isEmptyCodeText(selectedText)) {
-          // Obtain the current cursor position
-          let currentPosition = editor.getPosition();
-          // Retrieve the current line content
-          let currentLine = editor.getModel().getLineContent(currentPosition.lineNumber);
-
-          // Propose a new position to move the cursor to
-          let newPosition = new monaco.Position(currentPosition.lineNumber + 1, 1);
-
-          // Check if the new position is beyond the last line of the editor
-          if (newPosition.lineNumber > editor.getModel().getLineCount()) {
-            // Add a new line at the end of the editor
-            editor.executeEdits("addNewLine", [{
-            range: new monaco.Range(newPosition.lineNumber, 1, newPosition.lineNumber, 1),
-            text: "\n", 
-            forceMoveMarkers: true,
-            }]);
-          }
-          
-          // Run the entire line of code.
-          qwebrExecuteCode(currentLine, editor.__qwebrCounter, editor.__qwebrOptions);
-
-          // Move cursor to new position
-          editor.setPosition(newPosition);
-        } else {
-          // Code to run when Ctrl+Enter is pressed with selected code
-          qwebrExecuteCode(selectedText, editor.__qwebrCounter, editor.__qwebrOptions);
-        }
-      });
-    }
-
-    // Register an on focus event handler for when a code cell is selected to update
-    // what keyboard shortcut commands should work.
-    // This is a workaround to fix a regression that happened with multiple
-    // editor windows since Monaco 0.32.0 
-    // https://github.com/microsoft/monaco-editor/issues/2947
-    editor.onDidFocusEditorText(addWebRKeyboardShortCutCommands);
-
-    // Register an on change event for when new code is added to the editor window
-    editor.onDidContentSizeChange(updateHeight);
-
-    // Manually re-update height to account for the content we inserted into the call
-    updateHeight();
-
-    // Store the editor instance in the global dictionary
-    qwebrEditorInstances[editor.__qwebrCounter] = editor;
-
-  });
-
-  // Add a click event listener to the run button
-  runButton.onclick = function () {
-    qwebrExecuteCode(editor.getValue(), editor.__qwebrCounter, editor.__qwebrOptions);
-  };
-
-  // Add a click event listener to the reset button
-  copyButton.onclick = function () {
-    // Retrieve current code data
-    const data = editor.getValue();
-    
-    // Write code data onto the clipboard.
-    navigator.clipboard.writeText(data || "");
-  };
-  
-  // Add a click event listener to the copy button
-  resetButton.onclick = function () {
-    editor.setValue(editor.__qwebrinitialCode);
-  };
-  
-}
-</script>
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -2031,109 +229,139 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </section>
 <section id="aim" class="level2">
 <h2 class="anchored" data-anchor-id="aim">Aim</h2>
-<p>To compare typing speed and accuracy under a speed instruction and an accuracy instruction, and typing speed with 2, 4, or 8 response alternatives.</p>
+<p>To compare typing speed and accuracy under a speed instruction and an accuracy instruction, and with 2, 4, or 8 response alternatives.</p>
 </section>
-<section id="condition-order" class="level2">
-<h2 class="anchored" data-anchor-id="condition-order">1. Condition order</h2>
-<p>Each condition is completed twice: first in a random order, then in the reverse order. Run the code below once; it lists the blocks in the order to follow.</p>
-<div id="qwebr-insertion-location-1"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<section id="typing-procedure" class="level2">
+<h2 class="anchored" data-anchor-id="typing-procedure">1. Typing procedure</h2>
+<p>Each block is a 40-second typing test in Monkeytype, opened by the link in its row of the tables below. All the links open in the same Monkeytype tab, already set up for that block; the test starts with the first key press. The blocks are completed in the order of the tables, from Block 1 to Block 10.</p>
+<ul>
+<li>Do not correct mistakes: if a wrong key is pressed, continue with the next letter or word. A wrong key press counts as an error even after it is corrected, so correcting hardly changes the accuracy and lowers the typing speed.</li>
+<li>After each block, enter two values from the results screen in the row of that block: <strong>raw</strong>, the typing speed counting every word typed, correct or not (in words per minute, where one word is five key presses, spaces included), and <strong>acc</strong>, the percentage of correct key presses. The large <strong>wpm</strong> value counts only the correctly typed words and is not recorded.</li>
+</ul>
 </section>
 <section id="typing-task-speed-and-accuracy-instructions" class="level2">
 <h2 class="anchored" data-anchor-id="typing-task-speed-and-accuracy-instructions">2. Typing task: speed and accuracy instructions</h2>
-<p>Open Monkeytype at <a href="https://monkeytype.com" target="_blank">LINK 1</a> and select <strong>time</strong> and <strong>60</strong>. Complete four 60-second blocks, Block 1 to Block 4 from step 1:</p>
+<p>Blocks 1 to 4 use ordinary English words. Each instruction is used twice, in the order speed, accuracy, accuracy, speed:</p>
 <ul>
 <li><em>Speed instruction:</em> type as fast as possible; errors do not matter.</li>
-<li><em>Accuracy instruction:</em> type without errors, even if slowly.</li>
-</ul>
-<p>After each block, the results screen shows the typing speed (<strong>wpm</strong>, words per minute) and the accuracy (<strong>acc</strong>, %). Enter both in the sheet below.</p>
-</section>
-<section id="typing-task-number-of-response-alternatives" class="level2">
-<h2 class="anchored" data-anchor-id="typing-task-number-of-response-alternatives">3. Typing task: number of response alternatives</h2>
-<p>The code below produces the six sequences from step 1, Sequence 1 to Sequence 6. Each has 150 letters drawn at random from 2 keys (f j), 4 keys (d f j k), or 8 keys (a s d f j k l ;). Run it once.</p>
-<div id="qwebr-insertion-location-2"></div>
-<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>For each sequence in turn:</p>
-<ul>
-<li>Triple-click the letters to select them, and copy them.</li>
-<li>In Monkeytype, select <strong>custom</strong> and then <strong>change</strong>. Replace any text in the box with the sequence, select the mode <strong>repeat</strong> (which keeps the letters in the order shown), type <strong>30</strong> in the <strong>time</strong> box under <em>Limit</em>, and select <strong>ok</strong>.</li>
-<li>Type as fast and as accurately as possible for 30 seconds, then enter the typing speed (wpm) in the sheet.</li>
+<li><em>Accuracy instruction:</em> press each key only when sure it is the right one.</li>
 </ul>
 <div class="ws">
 
 <table class="wst caption-top table">
 <thead>
 <tr class="header">
+<th data-quarto-table-cell-role="th">Block</th>
 <th data-quarto-table-cell-role="th">Condition</th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">Typing speed (wpm)</th>
-<th data-quarto-table-cell-role="th">Accuracy (%)</th>
+<th data-quarto-table-cell-role="th">Test</th>
+<th data-quarto-table-cell-role="th">raw (wpm)</th>
+<th data-quarto-table-cell-role="th">acc (%)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Speed instruction</td>
-<td>first time</td>
-<td><input class="wsf" id="speed1-wpm" data-label="Speed instruction, first time: typing speed (wpm)" inputmode="decimal" autocomplete="off"></td>
-<td><input class="wsf" id="speed1-acc" data-label="Speed instruction, first time: accuracy (%)" inputmode="decimal" autocomplete="off"></td>
+<td>Block 1</td>
+<td>speed instruction</td>
+<td><a href="https://monkeytype.com/?testSettings=NoIgLglgtgpiA0IAsAGBA7ArgG2-AZgIbYDOMBxZiM6A5thCQBYIjoD2ATlMQsALr8gA" target="monkeytype">open</a></td>
+<td><input class="wsf" id="block1-raw" data-label="Block 1, speed instruction: raw (wpm)" inputmode="decimal" autocomplete="off"></td>
+<td><input class="wsf" id="block1-acc" data-label="Block 1, speed instruction: accuracy (%)" inputmode="decimal" autocomplete="off"></td>
 </tr>
 <tr class="even">
-<td></td>
-<td>second time</td>
-<td><input class="wsf" id="speed2-wpm" data-label="Speed instruction, second time: typing speed (wpm)" inputmode="decimal" autocomplete="off"></td>
-<td><input class="wsf" id="speed2-acc" data-label="Speed instruction, second time: accuracy (%)" inputmode="decimal" autocomplete="off"></td>
+<td>Block 2</td>
+<td>accuracy instruction</td>
+<td><a href="https://monkeytype.com/?testSettings=NoIgLglgtgpiA0IAsAGBA7ArgG2-AZgIbYDOMBxZiM6A5thCQBYIjoD2ATlMQsALr8gA" target="monkeytype">open</a></td>
+<td><input class="wsf" id="block2-raw" data-label="Block 2, accuracy instruction: raw (wpm)" inputmode="decimal" autocomplete="off"></td>
+<td><input class="wsf" id="block2-acc" data-label="Block 2, accuracy instruction: accuracy (%)" inputmode="decimal" autocomplete="off"></td>
 </tr>
 <tr class="odd">
-<td>Accuracy instruction</td>
-<td>first time</td>
-<td><input class="wsf" id="accuracy1-wpm" data-label="Accuracy instruction, first time: typing speed (wpm)" inputmode="decimal" autocomplete="off"></td>
-<td><input class="wsf" id="accuracy1-acc" data-label="Accuracy instruction, first time: accuracy (%)" inputmode="decimal" autocomplete="off"></td>
+<td>Block 3</td>
+<td>accuracy instruction</td>
+<td><a href="https://monkeytype.com/?testSettings=NoIgLglgtgpiA0IAsAGBA7ArgG2-AZgIbYDOMBxZiM6A5thCQBYIjoD2ATlMQsALr8gA" target="monkeytype">open</a></td>
+<td><input class="wsf" id="block3-raw" data-label="Block 3, accuracy instruction: raw (wpm)" inputmode="decimal" autocomplete="off"></td>
+<td><input class="wsf" id="block3-acc" data-label="Block 3, accuracy instruction: accuracy (%)" inputmode="decimal" autocomplete="off"></td>
 </tr>
 <tr class="even">
-<td></td>
-<td>second time</td>
-<td><input class="wsf" id="accuracy2-wpm" data-label="Accuracy instruction, second time: typing speed (wpm)" inputmode="decimal" autocomplete="off"></td>
-<td><input class="wsf" id="accuracy2-acc" data-label="Accuracy instruction, second time: accuracy (%)" inputmode="decimal" autocomplete="off"></td>
-</tr>
-<tr class="odd">
-<td>2 keys</td>
-<td>first time</td>
-<td><input class="wsf" id="k21-wpm" data-label="2 keys, first time: typing speed (wpm)" inputmode="decimal" autocomplete="off"></td>
-<td></td>
-</tr>
-<tr class="even">
-<td></td>
-<td>second time</td>
-<td><input class="wsf" id="k22-wpm" data-label="2 keys, second time: typing speed (wpm)" inputmode="decimal" autocomplete="off"></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>4 keys</td>
-<td>first time</td>
-<td><input class="wsf" id="k41-wpm" data-label="4 keys, first time: typing speed (wpm)" inputmode="decimal" autocomplete="off"></td>
-<td></td>
-</tr>
-<tr class="even">
-<td></td>
-<td>second time</td>
-<td><input class="wsf" id="k42-wpm" data-label="4 keys, second time: typing speed (wpm)" inputmode="decimal" autocomplete="off"></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>8 keys</td>
-<td>first time</td>
-<td><input class="wsf" id="k81-wpm" data-label="8 keys, first time: typing speed (wpm)" inputmode="decimal" autocomplete="off"></td>
-<td></td>
-</tr>
-<tr class="even">
-<td></td>
-<td>second time</td>
-<td><input class="wsf" id="k82-wpm" data-label="8 keys, second time: typing speed (wpm)" inputmode="decimal" autocomplete="off"></td>
-<td></td>
+<td>Block 4</td>
+<td>speed instruction</td>
+<td><a href="https://monkeytype.com/?testSettings=NoIgLglgtgpiA0IAsAGBA7ArgG2-AZgIbYDOMBxZiM6A5thCQBYIjoD2ATlMQsALr8gA" target="monkeytype">open</a></td>
+<td><input class="wsf" id="block4-raw" data-label="Block 4, speed instruction: raw (wpm)" inputmode="decimal" autocomplete="off"></td>
+<td><input class="wsf" id="block4-acc" data-label="Block 4, speed instruction: accuracy (%)" inputmode="decimal" autocomplete="off"></td>
 </tr>
 </tbody>
 </table>
 
+</div>
+</section>
+<section id="typing-task-number-of-response-alternatives" class="level2">
+<h2 class="anchored" data-anchor-id="typing-task-number-of-response-alternatives">3. Typing task: number of response alternatives</h2>
+<p>Blocks 5 to 10 use sequences of single letters drawn at random from 2 keys (f j), 4 keys (d f j k), or 8 keys (a s d f j k l ;), so that every key press is a choice among 2, 4, or 8 alternatives. Each number of keys is used twice, in the order 2, 4, 8, 8, 4, 2. Type as fast and as accurately as possible. The practice block comes first and is not recorded.</p>
+<div class="ws">
+
+<table class="wst caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Block</th>
+<th data-quarto-table-cell-role="th">Condition</th>
+<th data-quarto-table-cell-role="th">Test</th>
+<th data-quarto-table-cell-role="th">raw (wpm)</th>
+<th data-quarto-table-cell-role="th">acc (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Practice</td>
+<td>8 keys</td>
+<td><a href="https://monkeytype.com/?testSettings=NoIgxgrgzgLg9gWxAGgHYQDYeQbxDAUwA8YQAuUDFEAM2qmoGtqAre6q5ENrnkZrgENqdXtQDc1ACYdpsoRPZcBIYV0nK5XTv3kgGXUbS3HtelWu4imNw3oP7WS1dUsPLfPjLNdvIP358ljpGDnwqOkEmRjoqGo4KPqYgka6K6mmaYnY5CVa+JlHZySrhTklGfjGZKYUmfsE18X4htiDxfDoO3W1e1sUR6fnDnnoBNQ46fg6B-bpcDpU1rYntQ34dTTWDq6NZ8y4FuTtrxeP7m-szzkX+Q5d5fqVt58mvr+5ze6d51RmrKwO8UB8XiliWCzmlnBQxUz0huWuuXiDniRksFhqRjB2zaOg8eh0aLmYTG9zmJwa5TuSVSZzm6KG2JMKg2NWhenicNhIAAulwEHApARyCAAE4EAAOBEEpC4koAltKACIEDAKhAKwhi8g0QQYKAEbQarXkPCC4WimAakVcABu+ogIrIABYAAwAXw9yD1BqNvsNXAIqAA5uqoAALaioOBihD6lDAXm8oA" target="monkeytype">open</a></td>
+<td><span class="nr">not recorded</span></td>
+<td><span class="nr">not recorded</span></td>
+</tr>
+<tr class="even">
+<td>Block 5</td>
+<td>2 keys</td>
+<td><a href="https://monkeytype.com/?testSettings=NoIgxgrgzgLg9gWxAGgHYQDYeQbxDAUwA8YQAuUAMxRACsbrk6b6nGR33WOGW+3eTbt06DmAiT0kixw-uKmLRkrvOUK5Q2fM0LVW6doOLd6-UqMWVY82cu37NtY+PnTlmYevHdnjTpcrfx8Ar2CTJ28I11C9QPcovzdYpMjwhzD1P1SQxOcouxiw7MDk4pS0kvLcuMz8oKyPSrTGvLbajsKg33j6qujwnIGM4fqR8ZaQAF0mBDgAEwJyEAAnAgAHAgBDUiZ1gEtNgBECDH2EfcIV8kotjCgCJjOL0jI8OcXlmHOlpgA3O4QJZkAAsAAYAL4Q5C3e6PWEPJgEVAAczOUAAFjRUHAVgg7ihgFMpkA" target="monkeytype">open</a></td>
+<td><input class="wsf" id="block5-raw" data-label="Block 5, 2 keys: raw (wpm)" inputmode="decimal" autocomplete="off"></td>
+<td><input class="wsf" id="block5-acc" data-label="Block 5, 2 keys: accuracy (%)" inputmode="decimal" autocomplete="off"></td>
+</tr>
+<tr class="odd">
+<td>Block 6</td>
+<td>4 keys</td>
+<td><a href="https://monkeytype.com/?testSettings=NoIgxgrgzgLg9gWxAGgHYQDYeQbxDAUwA8YQAuUAKxRABMb7k6aAzG6pjkLtp3kANY0hnVuzGjJ3BjKmNpfWSH4jBwiQrVT+8neMVNVXLqvmrV-FeqbzbS0-f1blTvQeY3rzs06NKr7jxeFkrGGiHawa4aAS6ehl78YQnuSYleuk52UkE5MVGBGiYZ6XmR7hGamXIF3kW1DvEecc3VVUo+TcUpzsmaXPJ9aT25LW2DHeH5hU0TXU593b1efeYLoRtNlo4V0Vsac5qxw60l+zN1801+582Nzmup05d3K289h6Odpz2PP5qVbLNWKZAC6TAQcFoBHIIAATgQAA4EACGpCYiIAlsiACIEDCYhCYwhw8gsFEYKAEJgEomkMh4SHQ2EwQkwpgANwpEBhZAALAAGAC+QuQ5Mp1PFVKYBFQAHMCVAABY0VBwOEICkoYCg0FAA" target="monkeytype">open</a></td>
+<td><input class="wsf" id="block6-raw" data-label="Block 6, 4 keys: raw (wpm)" inputmode="decimal" autocomplete="off"></td>
+<td><input class="wsf" id="block6-acc" data-label="Block 6, 4 keys: accuracy (%)" inputmode="decimal" autocomplete="off"></td>
+</tr>
+<tr class="even">
+<td>Block 7</td>
+<td>8 keys</td>
+<td><a href="https://monkeytype.com/?testSettings=NoIgxgrgzgLg9gWxAGgHYQDYeQbxDAUwA8YQAuUKFEAK2o2quRABNqAze6gbmreYDW1AIYcuzUczrN+ITswYzGIvtWlzVzeSF5KtmkEP3NdhnmpWDxtZcyatLIRTYXUjO65JcPjIL6fdtL21Ze3V3e1N7Z38xOwspOL83FIlrZ2dZQISNPR8PE1SzKxLvLwjbZLyvL3CDWMLfUxDzRqqQe1lTGpz1KINTdXth1qccr0zKlvi2+3LR7TnK2SDrdVke2YMl33dN4tyO6xXR02dtboNJtvUGgsOznJirgzrXLba963cs7cq79zOezaaZjGYHS7g0GyZ7gx55QZFYJJSIGdymSHtWS-NKlbRve7OdREl5NKZJIY5bE5aIUoq03ygzGo6r1HKA16eEAAXWYCDgLAI5BAACcCAAHAjCUjMcUAS0lABECBg5Qg5YQReR2MIMFACAo1RryHh+YLhTA1ULmAA3XUQIVkAAsAAYAL5u5A6vUG7365gEVAAc1VUAAFtRUHARQhdShgNzuUA" target="monkeytype">open</a></td>
+<td><input class="wsf" id="block7-raw" data-label="Block 7, 8 keys: raw (wpm)" inputmode="decimal" autocomplete="off"></td>
+<td><input class="wsf" id="block7-acc" data-label="Block 7, 8 keys: accuracy (%)" inputmode="decimal" autocomplete="off"></td>
+</tr>
+<tr class="odd">
+<td>Block 8</td>
+<td>8 keys</td>
+<td><a href="https://monkeytype.com/?testSettings=NoIgxgrgzgLg9gWxAGgHYQDYeQbxDAUwA8YQAuUAExRAEMaoaBuGgKzeZo0+RBd+oCeIbr3pCxwgNbDGvGb1F0OvfiABmXBjU292elSDlGa4kPpE6agvtZoKN2ibdXCLDh0rW6Trg4tMteSdHYP9Qy14fMx8LMzUbNXigkBtjdxSlMws1YxsLLJDvN2FC5zNjBJC8zMM0kItolLULGx9ElJ81JWMlDN5jduk7SQDy4WLRlwiC+1kR1OEfYzNPBaUHMy2Ui0qlkLMewOcPUtqwxbHlK5slDZS9qeMHFuPzQwcfNYGrH-CfIZXZYLGp+SIgBxtQxdBZmKF-S7vME2VZzKZxX6+LGtNHTZLhO5vepRXHbIHCW6dHYlC69Zq4za4-pYx5IiHnCKncJ0gC6vAQcEoBHIIAATgQAA4EWikXgSgCWUoAIgQMPKEPLCKLyOpaBgoARFOrNeQ8AKhSKYOrhbwAG56iDCsgAFgADABfd3IXX6w0+g28AioADmaqgAAsaKg4KKEHqUMAeTygA" target="monkeytype">open</a></td>
+<td><input class="wsf" id="block8-raw" data-label="Block 8, 8 keys: raw (wpm)" inputmode="decimal" autocomplete="off"></td>
+<td><input class="wsf" id="block8-acc" data-label="Block 8, 8 keys: accuracy (%)" inputmode="decimal" autocomplete="off"></td>
+</tr>
+<tr class="even">
+<td>Block 9</td>
+<td>4 keys</td>
+<td><a href="https://monkeytype.com/?testSettings=NoIgxgrgzgLg9gWxAGgHYQDYeQbxDAUwA8YQAuUAaxRACsaAzG+5EAExutadY9Zbo0+g3o2bjuY0dPZSQPeXOECFwriNkzhyuSokh1qznKOt1a3ULnrzVyfYPGzdxQ51vrLhQPU+njmVstfRsXUOcZBSDNDWEolzj9PQiYiw9+JU90jQV4jJTtLJjk2P9ck31ymQE01zq-SJD-WsMKgoT-BrqWppS8mOjC4PzUpMtG4YCpmsyU316Y706F9wGxh3DSkfmRktqZh1NRw-9Wyb3ZjWil9uqwsv1VgS6qreKikpvjqdedt8TdkVbABdVgIOBsAjkEAAJwIAAcCABDUiseEAS0RABECBh0Qh0YQYeQGEiMFACKw8QTSGQ8ODIdCYPioawAG5kiBQsgAFgADABfAXIUnkymiimsAioADmeKgAAsaKg4DCEGSUMBgcCgA" target="monkeytype">open</a></td>
+<td><input class="wsf" id="block9-raw" data-label="Block 9, 4 keys: raw (wpm)" inputmode="decimal" autocomplete="off"></td>
+<td><input class="wsf" id="block9-acc" data-label="Block 9, 4 keys: accuracy (%)" inputmode="decimal" autocomplete="off"></td>
+</tr>
+<tr class="odd">
+<td>Block 10</td>
+<td>2 keys</td>
+<td><a href="https://monkeytype.com/?testSettings=NoIgxgrgzgLg9gWxAGgHYQDYeQbxDAUwA8YQAuUAMxRGuRACsa7aan73WO3nfv6WLTsL5dGPAaMFSZk-uPki5CsUIkrp8zSqVjda5dt2cDG9aaOydV08fUmrdxfZuiHWl8vd7Hb8-68-QMMAn2CzcO0o12dw7wsgiLDVT2TLD0jU+ND0pO99RKc0nMSEzNi80t8Q8us40OyK6IyUmtbkxrr2zvyqttsSloH+6uKmmK67AF16BDgAEwJyEAAnAgAHAgBDUnp1gEtNgBECDH2EfcIV8kotjCgCejOL0jI8OcXlmHOl+gA3O4QJZkAAsAAYAL4Q5C3e6PWEPegEVAAczOUAAFjRUHAVgg7ihgFMpkA" target="monkeytype">open</a></td>
+<td><input class="wsf" id="block10-raw" data-label="Block 10, 2 keys: raw (wpm)" inputmode="decimal" autocomplete="off"></td>
+<td><input class="wsf" id="block10-acc" data-label="Block 10, 2 keys: accuracy (%)" inputmode="decimal" autocomplete="off"></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+<div class="ws">
 <div class="bar">
 <button id="ws-copy" type="button">Copy everything</button>
 <button id="ws-download" type="button">Download as text</button>
@@ -2141,11 +369,62 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <span class="status" id="ws-status">values are saved in this browser as they are typed</span>
 </div>
 </div>
-<p><em>Look at your numbers.</em> What did the accuracy instruction cost in speed, and what did the speed instruction cost in accuracy? How did the typing speed change with the number of keys?</p>
+<p><em>Look at your numbers.</em> What did the accuracy instruction cost in typing speed, and what did the speed instruction cost in accuracy? How did typing speed and accuracy change with the number of keys?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>If a link does not open the test
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Blocks 1 to 4: in Monkeytype, select <strong>time</strong>, then the tools icon next to the durations, and enter <strong>40</strong>.</p>
+<p>Practice and Blocks 5 to 10: the code below generated the letter sequences in the links. Triple-click a sequence to select it, and copy it. In Monkeytype, select <strong>custom</strong> and then <strong>change</strong>, replace any text in the box with the sequence, select the mode <strong>repeat</strong>, type <strong>40</strong> in the <strong>time</strong> box under <em>Limit</em>, and select <strong>ok</strong>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1104</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>keys <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="st">"2 keys"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"f"</span>, <span class="st">"j"</span>),</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>             <span class="st">"4 keys"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"d"</span>, <span class="st">"f"</span>, <span class="st">"j"</span>, <span class="st">"k"</span>),</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>             <span class="st">"8 keys"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"a"</span>, <span class="st">"s"</span>, <span class="st">"d"</span>, <span class="st">"f"</span>, <span class="st">"j"</span>, <span class="st">"k"</span>, <span class="st">"l"</span>, <span class="st">";"</span>))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>blocks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Practice"</span> <span class="ot">=</span> <span class="st">"8 keys"</span>, <span class="st">"Block 5"</span> <span class="ot">=</span> <span class="st">"2 keys"</span>, <span class="st">"Block 6"</span> <span class="ot">=</span> <span class="st">"4 keys"</span>, <span class="st">"Block 7"</span> <span class="ot">=</span> <span class="st">"8 keys"</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Block 8"</span> <span class="ot">=</span> <span class="st">"8 keys"</span>, <span class="st">"Block 9"</span> <span class="ot">=</span> <span class="st">"4 keys"</span>, <span class="st">"Block 10"</span> <span class="ot">=</span> <span class="st">"2 keys"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (b <span class="cf">in</span> <span class="fu">names</span>(blocks)) {</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(b, <span class="st">" ("</span>, blocks[[b]], <span class="st">")</span><span class="sc">\n</span><span class="st">"</span>, <span class="at">sep =</span> <span class="st">""</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">paste</span>(<span class="fu">sample</span>(keys[[blocks[[b]]]], <span class="dv">300</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>), <span class="at">collapse =</span> <span class="st">" "</span>), <span class="st">"</span><span class="sc">\n\n</span><span class="st">"</span>, <span class="at">sep =</span> <span class="st">""</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Practice (8 keys)
+l f s k j s l j j k a f j ; d l d l a ; s k a ; k d l k l s f f d f l l k a j f k k f l s s j s a a s a j j d l d d d j a l f s j k l j a d f l k ; s a l f l j a ; ; a k j f f s j d d j a j f k j k j l f d f l a l d j d d a l a ; d l f k ; j l s s s k j d f j k l ; j j j j l d d a s l d s d j f k s f d a l f a ; ; d ; j a ; a k l a j j k k a d f k l ; j d d k ; j k s d s j a d ; ; j s d k j k d d f d d d d s a f j j ; s f l ; a l f k ; l f ; ; a f d s f a a f ; k k j s f s d f ; s ; f a k a a f ; a a k k l a j l l ; f f s j l d ; ; f k l d a j d l l j j d f f a ; f ; d k d ; a a a l ; k k ; k
+
+Block 5 (2 keys)
+f j f j j f f f j f f j j f f j j f f f j f f f f j f f j j j j f f f f f f j j f f j j j j f j j j j j f j j f j f j j f j j f f f j f f f j f f f f f f j f f f f j f j f f j f f f j f f j f j f j j j f f j j f f j f f j j j j f j j j j f j f f f j j j j j j f j j j f j f f f f f j j f j j j f f j f j j f f f j f f j j j j j f f f f j j f j f f j f f j f j f f j j f f j j f f f f f f j f f j j f j f j f f j j f j j j j j f f j f j f j j j j j f f j f j f f f f f j f j j f f j f f f f j f f j f f j j f j f f f f f f j j j f j f j j f j f j f j j j j f f f j f j f f j f j f f j f f j f f f f f
+
+Block 6 (4 keys)
+j d d d f j j j f f k k j f j f j j j d d j d j f d f k k k f j k j f d f d j f k j j k d k k f f k k d d d d k d d k j k f j f d f d d k k d k j k j d f k f j f k k f d j j f k f j f k k j f f f k f d k k f j j k f f j k f k d f j d d j j f j j f f k k f j f j k k d k f j j j f f k f j d f j d k k k d f j k k k d d d f d d f j d d d k d j k k k j j j j d j j f j k j f f d f d j d d f k f f f j d d j d j j j j j k k j k j j k k j j d j d j d f f d k f k j f d f f d j j f k f j d d k d d f f j k d d j d k j d f d k d k k k f f f f k d d k k j k j k d j j f d k d d k k k d d j k f d d d f k d f
+
+Block 7 (8 keys)
+s j l s d f l ; d k a f l a j d f l d s a d j f d f ; d f d k f ; k ; j a k l j s s d a l j l k ; l a j d f a ; k f a f d s j k s ; s l a ; f s j j f a k k a l l l d k f j f d d ; ; k k k k j a k s s a d a a j k d a ; ; f ; f d ; ; a s d ; a a j j ; s d ; j s s s ; l j a l d s f d s ; s a k ; f s a s d f a l j d a a ; s d s a f k a a k f s l d f ; ; l f ; a d l d ; j a ; ; f ; l j l a d l d j k l ; s ; k a l k d k d s s a ; k l s f f d l s k ; a s f d d l a s ; l d ; j k a f f s ; d k ; ; a a d d k a k f j k ; l j l j d l f ; s f f j s j d d j s l f j k s l f f d ; a s ; d a d a j k l d j l a
+
+Block 8 (8 keys)
+d a s ; j j ; l ; ; d d ; l a d a ; k ; s k l a j ; f l s f j j j s s a j l f d ; d k f s d ; ; ; j k k l ; f s ; j l a l k s f k j f l f a f j a ; d ; a ; l d s j k l l a j ; s d j l a s ; f ; j ; l a d a s ; d s s d l l j d s s j f a l ; j d f d ; l f ; l s l j k s f d ; k d a l d a ; ; f a ; f j l k ; s d d ; f s a k l d l k a a a l j s ; ; f s a l s a d k k ; l l l k d l a l d l l k l s ; a s k ; j a j j k f k l s f s j f f d l f s d s d ; l k d f j f ; d a d f s d j ; d a k k a j a f s s j d k ; a ; j l l a d s f k a a l f ; d l l f l j ; j k s l l ; k k a k j k s s ; j k l l f k k j s l
+
+Block 9 (4 keys)
+k j f j d k f d j j d j d f j j f f d d d f f f f d j f d k j d d d d j f j f j k f d k f f d k d k f j d f k k d d f f k k k d f f d j f d f k d f j k j k k k d k d d d j k k d k k k d f k d d j d f k d d f j j f k d d k f d j f d f k f d j f f k j k d d f k d j f j d k f f f f j f f d j d k f f j k d f j k k d k k f f f k d d d k j k f d k k j k k f k d k d d d d d j d d j j f j d f d d k k j d f d k k j j k d f j k j j k d j d k j j f k k j d j k j j j f d k j d f f d d d f f k k f d d j f d f d j k d f j k d d j d k k f j d j j j k f f j d d j f k j f f j d d k f f k j j d d f j j f k k d
+
+Block 10 (2 keys)
+f f j f f j j f j j f f j f f j j j f f j j f f f f f f f f f j j j j j f j f f j j j f f j f f j j j f j j f j f f f j j j f j j f j f j f f j f f j j f f f j j j j j j f f f j j j j j j j f f f f j f j f j j f j f f j f f j f j j f j f f j f j f j f f j f f j f j j f f j f f f f f f f f j j f j j f f j f f j j f f j f f j j f j f f j j f f j f j j j f f j f f f j j f j f j j f f j j j j f j f j f f f j f j f f j f j j j f j f j f f f j f f f j f j j f j j j f j f f j j f f f j f f f f f f f f j j f f j j f f j f f j f j f j f f f f j j j f f j f f j j f f f f f j f j f j j f f f f j j j j j</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="data-submission" class="level2">
 <h2 class="anchored" data-anchor-id="data-submission">4. Data submission</h2>
-<p>Open the form at <a href="FORM_LINK">LINK 2</a> and copy in the fourteen values from the sheet.</p>
+<p>Open the form at <a href="FORM_LINK">LINK 2</a> and copy in the twenty values from the tables.</p>
 <div id="" class="qrcode"></div>
 <script type="text/javascript">
 (function() {
@@ -2160,27 +439,27 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <section id="data-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="data-analysis">5. Data analysis</h2>
 <p>The class data are in the workbook at <a href="WORKBOOK_LINK">LINK 3</a>, which is view-only. Save a copy, then work on the copy. One row is one person.</p>
-<p><strong>Speed and accuracy instructions.</strong></p>
+<p><strong>Speed and accuracy instructions (Blocks 1 to 4).</strong></p>
 <ul>
-<li>For each person, average the two blocks of each instruction, for typing speed and for accuracy.</li>
+<li>For each person, average Blocks 1 and 4 (speed instruction) and Blocks 2 and 3 (accuracy instruction), once for typing speed (raw) and once for accuracy.</li>
 <li>For each person, compute the difference between the two instructions, once for typing speed and once for accuracy (speed instruction minus accuracy instruction).</li>
 <li>For each difference, compute the class mean (<code>AVERAGE</code>), the standard deviation (<code>STDEV.S</code>), and the number of people (<code>COUNT</code>).</li>
 <li>Compare the mean difference with its noise: mean / (standard deviation / <code>SQRT</code>(number of people)). Then compute the paired test (<code>T.TEST</code>, with tails = 2 and type = 1).</li>
 <li>Make a column chart of the class means under each instruction, for typing speed and for accuracy.</li>
-<li>Make a scatter plot of accuracy against typing speed, with all the blocks of all the people.</li>
+<li>Make a scatter plot of accuracy against typing speed, with Blocks 1 to 4 of all the people.</li>
 </ul>
-<p><strong>Number of response alternatives.</strong></p>
+<p><strong>Number of response alternatives (Blocks 5 to 10).</strong></p>
 <ul>
-<li>Convert each typing speed into time per key press, in milliseconds: 12000 / typing speed. (Monkeytype counts five key presses as one word, so one word per minute is one key press every 12 seconds; the spaces are key presses too.)</li>
-<li>For each person, average the two sequences for each number of keys.</li>
-<li>Compute the class mean time per key press for 2, 4, and 8 keys (<code>AVERAGE</code>), and make a column chart.</li>
-<li>Compute two differences: 4 keys minus 2 keys, and 8 keys minus 4 keys. Compare them.</li>
+<li>Convert each typing speed (raw) into time per key press, in milliseconds: 12000 / raw. (Monkeytype counts five key presses as one word, spaces included, so one word per minute is one key press every 12 seconds.)</li>
+<li>For each person, average the two blocks with the same number of keys (2 keys: Blocks 5 and 10; 4 keys: Blocks 6 and 9; 8 keys: Blocks 7 and 8), for time per key press and for accuracy.</li>
+<li>Compute the class mean time per key press and the class mean accuracy for 2, 4, and 8 keys (<code>AVERAGE</code>), and make a column chart of each.</li>
+<li>Compute two differences in time per key press: 4 keys minus 2 keys, and 8 keys minus 4 keys. Compare them.</li>
 </ul>
 <details>
 <summary>
 If the tasks could not be completed
 </summary>
-Speed instruction: 80 and 84 wpm, 95% and 96% accuracy. Accuracy instruction: 70 and 73 wpm, 98% and 98% accuracy. 2 keys: 48 and 52 wpm. 4 keys: 36 and 39 wpm. 8 keys: 28 and 31 wpm.
+raw (wpm) and acc (%), Blocks 1 to 10: Block 1, speed instruction: 85, 95. Block 2, accuracy instruction: 73, 98. Block 3, accuracy instruction: 75, 98. Block 4, speed instruction: 88, 96. Block 5, 2 keys: 54, 95. Block 6, 4 keys: 42, 94. Block 7, 8 keys: 34, 93. Block 8, 8 keys: 36, 94. Block 9, 4 keys: 44, 95. Block 10, 2 keys: 57, 96.
 </details>
 </section>
 <section id="interpretations" class="level2">
@@ -2189,7 +468,9 @@ Speed instruction: 80 and 84 wpm, 95% and 96% accuracy. Accuracy instruction: 70
 <li>Under the speed instruction, typing was faster but less accurate than under the accuracy instruction.</li>
 <li>People differed widely in typing speed, but almost everyone gave up some accuracy when asked for speed, and some speed when asked for accuracy.</li>
 <li>Typing was slower with more keys to choose from, and each doubling of the number of keys added a similar amount of time per key press.</li>
-<li>Each person completed every condition twice, in a random order and then in the reverse order, so practice and tiredness affected each condition equally on average.</li>
+<li>Accuracy was recorded in every block, so slower typing with more keys can be checked against accuracy: slower typing with unchanged accuracy points to the number of keys rather than to more careful typing.</li>
+<li>Mistakes were not corrected, so every key press was a final choice and every error appears in the accuracy.</li>
+<li>Everyone completed every condition twice, in a mirrored order (speed, accuracy, accuracy, speed; then, after a practice block, 2, 4, 8, 8, 4, 2 keys), so practice and tiredness affected each condition equally on average.</li>
 <li>Monkeytype shows the upcoming letters, so the next key press could be prepared while the current one was being typed. A display that shows one letter at a time, only after the previous key press, would remove this preparation.</li>
 </ul>
 </section>
@@ -2208,12 +489,13 @@ Speed instruction: 80 and 84 wpm, 95% and 96% accuracy. Accuracy instruction: 70
   .ws button { padding: 0.5em 1em; border: 1px solid #0011bb; border-radius: 6px; background: #fff; color: #0011bb; font: inherit; cursor: pointer; }
   .ws button:hover { background: #0011bb; color: #fff; }
   .ws .status { font-size: 0.85em; color: #5c6370; }
+  .ws .nr { font-size: 0.85em; color: #8a8f98; }
+  .ws table.wst a { font-weight: bold; }
   .cell-output-stdout pre, .cell-output-stdout pre code { white-space: pre-wrap; word-break: break-word; }
-  .qwebr-output-code-area pre, .qwebr-output-code-area pre code { white-space: pre-wrap; word-break: break-word; }
 </style>
 <script>
 (function () {
-  var KEY = "jxh1104-practical-decisionmaking";
+  var KEY = "jxh1104-practical-decisionmaking-v2";
   var FILE_PREFIX = "Practical_DecisionMaking_";
   function fields() { return Array.prototype.slice.call(document.querySelectorAll("input.wsf")); }
   function setStatus(msg) { var s = document.getElementById("ws-status"); if (s) s.textContent = msg; }
@@ -2664,122 +946,6 @@ Speed instruction: 80 and 84 wpm, 95% and 96% accuracy. Accuracy instruction: 70
   });
   </script>
 </div> <!-- /content -->
-<script type="module">
-// Handle cell initialization initialization
-qwebrCellDetails.map(
-  (entry) => {
-    // Handle the creation of the element
-    qwebrCreateHTMLElement(entry);
-    // In the event of interactive, initialize the monaco editor
-    if (entry.options.context == EvalTypes.Interactive) {
-      qwebrCreateMonacoEditorInstance(entry);
-    }
-  }
-);
-
-// Identify non-interactive cells (in order)
-const filteredEntries = qwebrCellDetails.filter(entry => {
-  const contextOption = entry.options && entry.options.context;
-  return ['output', 'setup'].includes(contextOption) || (contextOption == "interactive" && entry.options && entry.options.autorun === 'true');
-});
-
-// Condition non-interactive cells to only be run after webR finishes its initialization.
-qwebrInstance.then(
-  async () => {
-    const nHiddenCells = filteredEntries.length;
-    var currentHiddenCell = 0;
-
-
-    // Modify button state
-    qwebrSetInteractiveButtonState(`🟡 Running hidden code cells ...`, false);
-
-    // Begin processing non-interactive sections
-    // Due to the iteration policy, we must use a for() loop.
-    // Otherwise, we would need to switch to using reduce with an empty
-    // starting promise
-    for (const entry of filteredEntries) {
-
-      // Determine cell being examined
-      currentHiddenCell = currentHiddenCell + 1;
-      const formattedMessage = `Evaluating hidden cell ${currentHiddenCell} out of ${nHiddenCells}`;
-
-      // Update the document status header
-      if (qwebrShowStartupMessage) {
-        qwebrUpdateStatusHeader(formattedMessage);
-      }
-
-      // Display the update in non-active areas
-      qwebrUpdateStatusMessage(formattedMessage);
-
-      // Extract details on the active cell
-      const evalType = entry.options.context;
-      const cellCode = entry.code;
-      const qwebrCounter = entry.id;
-
-      if (['output', 'setup'].includes(evalType)) {
-        // Disable further global status updates
-        const activeContainer = document.getElementById(`qwebr-non-interactive-loading-container-${qwebrCounter}`);
-        activeContainer.classList.remove('qwebr-cell-needs-evaluation');
-        activeContainer.classList.add('qwebr-cell-evaluated');
-
-        // Update status on the code cell
-        const activeStatus = document.getElementById(`qwebr-status-text-${qwebrCounter}`);
-        activeStatus.innerText = " Evaluating hidden code cell...";
-        activeStatus.classList.remove('qwebr-cell-needs-evaluation');
-        activeStatus.classList.add('qwebr-cell-evaluated');
-      }
-
-      switch (evalType) {
-        case 'interactive':
-          // TODO: Make this more standardized.
-          // At the moment, we're overriding the interactive status update by pretending its
-          // output-like. 
-          const tempOptions = entry.options;
-          tempOptions["context"] = "output"
-          // Run the code in a non-interactive state that is geared to displaying output
-          await qwebrExecuteCode(`${cellCode}`, qwebrCounter, tempOptions);
-          break;
-        case 'output':
-          // Run the code in a non-interactive state that is geared to displaying output
-          await qwebrExecuteCode(`${cellCode}`, qwebrCounter, entry.options);
-          break;
-        case 'setup':
-          const activeDiv = document.getElementById(`qwebr-noninteractive-setup-area-${qwebrCounter}`);
-
-          // Store code in history
-          qwebrLogCodeToHistory(cellCode, entry.options);
-
-          // Run the code in a non-interactive state with all output thrown away
-          await mainWebR.evalRVoid(`${cellCode}`);
-          break;
-        default: 
-          break; 
-      }
-
-      if (['output', 'setup'].includes(evalType)) {
-        // Disable further global status updates
-        const activeContainer = document.getElementById(`qwebr-non-interactive-loading-container-${qwebrCounter}`);
-        // Disable visibility
-        activeContainer.style.visibility = 'hidden';
-        activeContainer.style.display = 'none';
-      }
-    }
-  }
-).then(
-  () => {
-    // Release document status as ready
-
-    if (qwebrShowStartupMessage) {
-      qwebrStartupMessage.innerText = "🟢 Ready!"
-    }
-  
-    qwebrSetInteractiveButtonState(
-      `<i class="fa-solid fa-play qwebr-icon-run-code"></i> <span>Run Code</span>`, 
-      true
-    );  
-  }
-);
-</script>
 
 
 
