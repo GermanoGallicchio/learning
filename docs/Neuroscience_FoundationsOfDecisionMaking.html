@@ -351,6 +351,36 @@ Dr Germano Gallicchio <br>
 </div>
 </section>
 
+<section>
+<section id="subtracting-reaction-times-estimates-the-duration-of-a-mental-stage" class="title-slide slide level1 scrollable">
+<h1><span class="p1">Subtracting reaction times estimates the duration of a mental stage</span></h1>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="Neuroscience_FoundationsOfDecisionMaking_files/figure-revealjs/subtraction-schematic-1.png" width="1056"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment">Each task adds one stage to the previous one</li>
+<li class="fragment">Difference between reaction times = duration of the added stage (mental chronometry)</li>
+<li class="fragment">Elin: a side known in advance (simple) vs left or right from the kick (choice)</li>
+</ul>
+
+<aside><div>
+<p>ⓘ more info ⇩</p>
+</div></aside></section>
+<section id="optional-the-assumption-of-pure-insertion" class="slide level2">
+<h2>Optional: the assumption of pure insertion</h2>
+<ul>
+<li class="fragment">Subtraction assumes that adding a stage leaves the other stages unchanged: “pure insertion”</li>
+<li class="fragment">Donders: in go/no-go, the response is prepared in advance, as in the simple task, so only identifying is added</li>
+<li class="fragment">His own doubt: many people responded when they should have stayed silent. Had they waited until the syllable was identified?</li>
+<li class="fragment">If adding a stage changes how the others are done, the difference no longer measures that stage alone</li>
+</ul>
+</section></section>
 <section id="identifying-the-stimulus-and-choosing-the-response-each-added-time-donders-18681969" class="title-slide slide level1 scrollable">
 <h1><span class="p1">Identifying the stimulus and choosing the response each added time (Donders, 1868/1969)</span></h1>
 <p><strong>Question:</strong> how long do the mental stages between stimulus and response take?</p>
@@ -442,7 +472,6 @@ Dr Germano Gallicchio <br>
 <ul>
 <li>c - a = 36 ms: identifying the syllable</li>
 <li>b - c = 47 ms: choosing the response</li>
-<li>Subtracting the times of two tasks that differ by one stage estimates the duration of that stage</li>
 </ul>
 </div></div>
 </div>
@@ -623,10 +652,10 @@ Dr Germano Gallicchio <br>
 <section id="response-times-vary-from-one-attempt-to-the-next-with-a-long-tail-of-slow-responses" class="title-slide slide level1">
 <h1><span class="p2">Response times vary from one attempt to the next, with a long tail of slow responses</span></h1>
 
-<img data-src="Neuroscience_FoundationsOfDecisionMaking_files/figure-revealjs/rt-distribution-1.png" width="960" class="r-stretch"><p><span class="src">Data: Wagenmakers et al.&nbsp;(2008), Experiment 1 (R package rtdists). Slowest 8 of 442 responses not shown.</span></p>
+<img data-src="Neuroscience_FoundationsOfDecisionMaking_files/figure-revealjs/rt-distribution-1.png" width="960" class="r-stretch"><p><span class="src">Data: Wagenmakers et al.&nbsp;(2008), Experiment 1 (R package rtdists); correct responses to frequent words. Slowest 2 of 158 responses not shown.</span></p>
 <ul>
 <li class="fragment">Same person, same task: a different time on each attempt</li>
-<li class="fragment">Skewed: a long tail of slow responses; mean (760 ms) above the median</li>
+<li class="fragment">Skewed: a long tail of slow responses; mean (650 ms) above the median</li>
 </ul>
 </section>
 
@@ -643,44 +672,88 @@ Dr Germano Gallicchio <br>
 <section id="three-influences-on-decision-time" class="title-slide slide level1">
 <h1><span class="p2">Three influences on decision time</span></h1>
 
-<img data-src="Neuroscience_FoundationsOfDecisionMaking_files/figure-revealjs/influences-schematic-1.png" width="1056" class="r-stretch"><div class="fragment">
+<img data-src="Neuroscience_FoundationsOfDecisionMaking_files/figure-revealjs/influences-schematic-1.png" width="1056" class="r-stretch"><div class="fragment" style="font-size: 0.75em">
 <table class="caption-top">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Influence</th>
+<th style="text-align: left;">Time</th>
+<th style="text-align: left;">Accuracy</th>
 <th style="text-align: left;">Elin facing a penalty</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">quality of information</td>
+<td style="text-align: left;">better information</td>
+<td style="text-align: left;">shorter</td>
+<td style="text-align: left;">higher</td>
 <td style="text-align: left;">clear view of the run-up vs a disguised kick</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">caution</td>
-<td style="text-align: left;">wait to be sure vs commit early</td>
+<td style="text-align: left;">less caution</td>
+<td style="text-align: left;">shorter</td>
+<td style="text-align: left;">lower</td>
+<td style="text-align: left;">commit early vs wait to be sure</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">perceiving and moving</td>
-<td style="text-align: left;">seeing the ball, pushing off into the dive</td>
+<td style="text-align: left;">slower perceiving and moving</td>
+<td style="text-align: left;">longer</td>
+<td style="text-align: left;">unchanged</td>
+<td style="text-align: left;">slower to see the ball and push off</td>
 </tr>
 </tbody>
 </table>
 </div>
 </section>
 
+<section id="on-each-attempt-evidence-wanders-around-a-steady-average-rise" class="title-slide slide level1">
+<h1><span class="p2">On each attempt, evidence wanders around a steady average rise</span></h1>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="Neuroscience_FoundationsOfDecisionMaking_files/figure-revealjs/random-walk-one-threshold-1.png" width="1056"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="columns">
+<div class="column" style="width:66%;">
+<ul>
+<li class="fragment">Small noisy steps, a little more often towards the response: a random walk</li>
+<li class="fragment">Tug-of-war: the marker on the rope jerks back and forth, but drifts towards the stronger team</li>
+<li class="fragment">On average a straight rise; each attempt reaches the threshold at a different time</li>
+</ul>
+</div><div class="column" style="width:34%;">
+<p><img data-src="https://upload.wikimedia.org/wikipedia/commons/f/fd/Tug_of_war_2.jpg" style="max-height: 210px; max-width: 100%; width: auto;"></p>
+<p><span class="src">Tug-of-war. Wikimedia Commons, File:Tug_of_war_2.jpg</span></p>
+</div></div>
+</section>
+
+<section id="with-less-caution-decisions-end-sooner-and-more-often-in-an-error" class="title-slide slide level1">
+<h1><span class="p2">With less caution, decisions end sooner and more often in an error</span></h1>
+
+<img data-src="Neuroscience_FoundationsOfDecisionMaking_files/figure-revealjs/caution-random-walk-1.png" width="1056" class="r-stretch"><ul>
+<li class="fragment">Two responses, one threshold each: in the tug-of-war, each team’s winning line</li>
+<li class="fragment">Noisy evidence: the same eight attempts in both panels</li>
+<li class="fragment">Less caution: closer thresholds, earlier decisions, more errors (more wins for the weaker team)</li>
+</ul>
+</section>
+
 <section id="apply-the-three-influences" class="title-slide slide level1">
 <h1>Apply the three influences</h1>
-<div id="timer_939b010db2f2f298121acb51a1a0fca5647b2194" class="countdown" data-warn-when="0" data-update-every="1" data-play-sound="false" data-blink-colon="false" data-start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
+<div id="timer_364596fcd04f437530bafa51a4799af449bc51bc" class="countdown" data-warn-when="0" data-update-every="1" data-play-sound="false" data-blink-colon="false" data-start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
   <div class="countdown-controls">
     <button class="countdown-bump-down">−</button>
     <button class="countdown-bump-up">+</button>
  </div>
- <code class="countdown-time"><span class="countdown-digits minutes">04</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
+ <code class="countdown-time"><span class="countdown-digits minutes">03</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
  </div>
 <blockquote>
 <p><strong>Elin</strong> faces a penalty kick. She can wait to see the ball’s direction, or commit to one side before the kick.</p>
@@ -792,7 +865,7 @@ Dr Germano Gallicchio <br>
 <section id="optional-the-whole-distribution-changed-not-only-the-median" class="slide level2">
 <h2>Optional: the whole distribution changed, not only the median</h2>
 
-<img data-src="Neuroscience_FoundationsOfDecisionMaking_files/figure-revealjs/speed-accuracy-distributions-1.png" width="960" class="r-stretch"><p><span class="src">Data: Wagenmakers et al.&nbsp;(2008), Experiment 1 (R package rtdists). Responses slower than 2 s not shown.</span></p>
+<img data-src="Neuroscience_FoundationsOfDecisionMaking_files/figure-revealjs/speed-accuracy-distributions-1.png" width="960" class="r-stretch"><p><span class="src">Data: Wagenmakers et al.&nbsp;(2008), Experiment 1 (R package rtdists); correct responses to frequent words. Responses slower than 2 s not shown.</span></p>
 <ul>
 <li>Speed: the distribution shifted left, and the long tail almost disappeared</li>
 </ul>
@@ -925,7 +998,7 @@ Dr Germano Gallicchio <br>
 <h1>Summary</h1>
 <ul>
 <li class="fragment">Between perceiving and moving, a decision. Reaction time includes all three stages.</li>
-<li class="fragment"><span class="p1">Choice reaction time</span>: identifying the stimulus and choosing the response each add time (Donders). Reaction time increases with each doubling of the alternatives (Hick’s law), and with uncertainty more generally.</li>
+<li class="fragment"><span class="p1">Choice reaction time</span>: subtracting reaction times estimates the duration of a mental stage; identifying the stimulus and choosing the response each add time (Donders). Reaction time increases with each doubling of the alternatives (Hick’s law), and with uncertainty more generally.</li>
 <li class="fragment"><span class="p2">Decisions as gathering evidence</span>: evidence builds until a threshold. The rate varies from attempt to attempt, which gives skewed response time distributions. Decision time depends on the quality of information, caution, and perceiving and moving time. Less caution gives faster but less accurate decisions: the speed-accuracy trade-off.</li>
 <li class="fragment"><span class="p3">Decisions under pressure</span>: penalty takers who rushed after the referee’s signal scored less often.</li>
 </ul>
